@@ -1,0 +1,6 @@
+build/
+vendor/*
+!vendor/imgui
+.cache
+imgui.ini
+compile_commands.json
