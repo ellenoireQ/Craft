@@ -7,12 +7,14 @@ void CraftPanel::draw() {
   ImGui::Text("FPS: %.1f", ImGui::GetIO().Framerate);
   ImGui::Separator();
   ImGui::ColorEdit3("Clear Color", clearColor);
-  ImGui::SliderFloat("XPos", &xOffset, -10.0, 10.0);
-  ImGui::SliderFloat("YPos", &yOffset, -10.0, 10.0);
-  ImGui::SliderFloat("size", &size, -10.0, 10.0);
+  ImGui::SliderFloat("XPos", &triangle->state.x, -10.0f, 10.0f);
+  ImGui::SliderFloat("YPos", &triangle->state.y, -10.0f, 10.0f);
+  ImGui::SliderFloat("Size", &triangle->state.size, 0.1f, 5.0f);
+  if (ImGui::Button("Reset"))
+    triangle->reset();
 
-  craft->shader().setVec2("offset", xOffset, yOffset);
-  craft->shader().setFloat("size", size);
+  craft->shader().setVec2("offset", triangle->state.x, triangle->state.y);
+  craft->shader().setFloat("size", triangle->state.size);
 
   craft->setBackgroundColor(clearColor[0], clearColor[1], clearColor[2], 1.0f);
 

@@ -4,6 +4,7 @@
 #include <GLFW/glfw3.h>
 
 #include "GUI/CraftPanel.hpp"
+#include "Shapes/Triangle.hpp"
 
 #include <memory>
 
@@ -11,7 +12,7 @@ class Gui {
   std::unique_ptr<CraftPanel> craftPanel;
 
 public:
-  void init(GLFWwindow *window, Craft &craft);
+  void init(GLFWwindow *window, Craft &craft, Triangle &triangle);
   void draw();
   void beginFrame();
   void endFrame();

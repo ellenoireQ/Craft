@@ -17,17 +17,36 @@ int main() {
 
   // IMGui setup
   Gui gui;
-  gui.init(craft.getWindow(), craft);
+  gui.init(craft.getWindow(), craft, triangle);
 
   GLFWwindow *window = craft.getWindow();
+
+  const float speed = 0.02f;
 
   craft.dowith {
     gui.beginFrame();
     gui.draw();
-
     glClear(GL_COLOR_BUFFER_BIT);
 
     craft.shader().use();
+
+    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+      glfwSetWindowShouldClose(window, true);
+
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+      triangle.move(0.0f, speed);
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+      triangle.move(0.0f, -speed);
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+      triangle.move(-speed, 0.0f);
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+      triangle.move(speed, 0.0f);
+    if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
+      triangle.reset();
+
+    craft.shader().setVec2("offset", triangle.state.x, triangle.state.y);
+    craft.shader().setFloat("size", triangle.state.size);
+
     triangle.draw();
 
     gui.endFrame();

@@ -25,6 +25,17 @@ void Triangle::draw() {
   glDrawArrays(GL_TRIANGLES, 0, 3);
 }
 
+void Triangle::move(float dx, float dy) {
+  state.x += dx;
+  state.y += dy;
+}
+
+void Triangle::reset() {
+  state.x    = 0.0f;
+  state.y    = 0.0f;
+  state.size = 1.0f;
+}
+
 Triangle::~Triangle() {
   glDeleteVertexArrays(1, &VAO);
   glDeleteBuffers(1, &VBO);

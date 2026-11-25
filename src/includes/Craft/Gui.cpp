@@ -4,8 +4,8 @@
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
 
-void Gui::init(GLFWwindow *window, Craft &craft) {
-  craftPanel = std::make_unique<CraftPanel>(craft);
+void Gui::init(GLFWwindow *window, Craft &craft, Triangle &triangle) {
+  craftPanel = std::make_unique<CraftPanel>(craft, triangle);
 
   IMGUI_CHECKVERSION();
   ImGui::CreateContext();
