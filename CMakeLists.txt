@@ -22,7 +22,6 @@ add_executable(craftz
     src/includes/load_glsl.cpp
     src/includes/Craft/Craft.cpp
     src/includes/Craft/Shader.cpp
-    src/includes/Craft/Shapes/Triangle.cpp
     src/includes/Craft/Gui.cpp
     src/includes/Craft/GUI/CraftPanel.cpp
 

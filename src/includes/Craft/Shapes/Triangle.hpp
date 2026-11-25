@@ -2,6 +2,12 @@
 
 #include <glad/glad.h>
 
+// Every single each vertex the size is 4 bytes (sizeof(float))
+// stride = vertIndex x 4
+// layout: {0, 4, 8}
+static float vertices[] = {-0.5f, -0.5f, 0.0f, //
+                           0.5f,  -0.5f, 0.0f, //
+                           0.0f,  0.5f,  1.0f};
 struct TriangleState {
   float x = 0.0f;
   float y = 0.0f;
@@ -16,13 +22,38 @@ private:
 public:
   TriangleState state;
 
-  Triangle() = default;
-  void setup();
-  void draw();
+  void setup() {
+    glGenVertexArrays(1, &VAO);
+    glGenBuffers(1, &VBO);
 
-  void move(float dx, float dy);
+    glBindVertexArray(VAO);
 
-  void reset();
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STREAM_DRAW);
 
-  ~Triangle();
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float),
+                          (void *)0);
+    glEnableVertexAttribArray(0);
+  }
+
+  void draw() {
+    glBindVertexArray(VAO);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+  }
+
+  void move(float dx, float dy) {
+    state.x += dx;
+    state.y += dy;
+  }
+
+  void reset() {
+    state.x = 0.0f;
+    state.y = 0.0f;
+    state.size = 1.0f;
+  }
+
+  ~Triangle() {
+    glDeleteVertexArrays(1, &VAO);
+    glDeleteBuffers(1, &VBO);
+  }
 };
