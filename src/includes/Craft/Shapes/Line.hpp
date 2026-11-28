@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <glad/glad.h>
+#include <optional>
 #include <vector>
 
 // Line: Draw single line with coordinate needed
@@ -25,9 +26,15 @@ public:
     glEnableVertexAttribArray(0);
   }
 
-  void draw() {
+  void draw(std::optional<float> thickness = std::nullopt) {
+    if (thickness.has_value())
+      glLineWidth(thickness.value());
     glBindVertexArray(VAO);
     glDrawArrays(GL_LINES, 0, 2);
+
+    if (thickness.has_value()) {
+      glLineWidth(1.0f);
+    }
   }
 
   void release() {

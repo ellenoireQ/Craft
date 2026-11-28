@@ -18,8 +18,8 @@ public:
     if (!state)
       return;
 
-    lineX.draw();
-    lineY.draw();
+    lineX.draw(2.0f);
+    lineY.draw(3.0f);
   }
 
   void enable() { state = true; }
