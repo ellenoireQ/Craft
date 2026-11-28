@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <glad/glad.h>
+#include <vector>
 
 // Line: Draw single line with coordinate needed
 class Line {
@@ -10,13 +11,14 @@ private:
   unsigned int VBO = 0;
 
 public:
-  void setup(float vertices[], size_t size) {
+  void setup(std::vector<float> vertices) {
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
 
     glBindVertexArray(VAO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER, size, vertices, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float),
+                 vertices.data(), GL_STATIC_DRAW);
 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float),
                           (void *)0);

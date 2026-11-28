@@ -5,6 +5,7 @@
 #include <GLFW/glfw3.h>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <vector>
 
 struct RGB {
@@ -54,6 +55,8 @@ public:
       glfwSwapBuffers(window);
     }
   }
+
+  std::vector<float> coord(float x, float y, std::optional<float> z);
 
 #define dowith dowith([&]()
 };

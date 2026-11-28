@@ -28,9 +28,9 @@ int main() {
   triangle.setup();
 
   Line line;
-  line.setup(X, sizeof(X));
+  line.setup(craft.coord(1.0, 0.0, 0.0));
   Line lines;
-  lines.setup(Y, sizeof(Y));
+  lines.setup(craft.coord(0.0, 1.0, 0.0));
 
   // IMGui setup
   Gui gui;
@@ -66,6 +66,7 @@ int main() {
     craft.shader(1).use();
     line.draw();
     lines.draw();
+
     gui.endFrame();
   });
 

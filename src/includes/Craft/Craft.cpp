@@ -58,3 +58,8 @@ Craft &Craft::setBackgroundColor(float r, float g, float b, float alpha) {
   glClearColor(ctx->bgColor.r, ctx->bgColor.g, ctx->bgColor.b, 1.0f);
   return *this;
 }
+
+std::vector<float> Craft::coord(float x, float y, std::optional<float> z) {
+  float zVal = z.value_or(0.0f);
+  return {x, y, zVal, -x, -y, zVal};
+}
