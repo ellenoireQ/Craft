@@ -1,5 +1,7 @@
+#include "Craft/Shader.hpp"
 #include <Craft/Craft.hpp>
 #include <Craft/Gui.hpp>
+#include <Craft/Shapes/Line.hpp>
 #include <Craft/Shapes/Triangle.hpp>
 
 int main() {
@@ -11,9 +13,13 @@ int main() {
   if (craft.buildShader("src/glsl/shader.vert", "src/glsl/shader.frag") != 0) {
     return -1;
   }
-
+  if (craft.buildShader("src/glsl/line.vert", "src/glsl/line.frag") != 0) {
+    return -1;
+  }
   Triangle triangle;
   triangle.setup();
+  Line line;
+  line.setup();
 
   // IMGui setup
   Gui gui;
@@ -22,13 +28,10 @@ int main() {
   GLFWwindow *window = craft.getWindow();
 
   const float speed = 0.02f;
-
   craft.dowith {
     gui.beginFrame();
     gui.draw();
     glClear(GL_COLOR_BUFFER_BIT);
-
-    craft.shader().use();
 
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
       glfwSetWindowShouldClose(window, true);
@@ -44,11 +47,13 @@ int main() {
     if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
       triangle.reset();
 
-    craft.shader().setVec2("offset", triangle.state.x, triangle.state.y);
-    craft.shader().setFloat("size", triangle.state.size);
-
+    craft.shader(0).use();
+    craft.shader(0).setVec2("offset", triangle.state.x, triangle.state.y);
+    craft.shader(0).setFloat("size", triangle.state.size);
     triangle.draw();
 
+    craft.shader(1).use();
+    line.draw();
     gui.endFrame();
   });
 

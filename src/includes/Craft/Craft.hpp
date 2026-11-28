@@ -27,7 +27,7 @@ class Craft {
 private:
   GLFWwindow *window = nullptr;
   std::unique_ptr<CraftContext> ctx;
-  std::unique_ptr<Shader> _shader;
+  std::vector<std::unique_ptr<Shader>> _shaders;
 
   static void framebuffer_size_callback(GLFWwindow *window, int width,
                                         int height);
@@ -39,7 +39,7 @@ public:
   // Returns 0 on success, -1 on failure.
   int buildShader(const char *vertPath, const char *fragPath);
 
-  Shader &shader();
+  Shader &shader(size_t index = 0);
 
   GLFWwindow *getWindow() const;
   Craft &setBackgroundColor(float r, float g, float b, float alpha);

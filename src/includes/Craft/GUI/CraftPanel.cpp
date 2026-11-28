@@ -13,9 +13,6 @@ void CraftPanel::draw() {
   if (ImGui::Button("Reset"))
     triangle->reset();
 
-  craft->shader().setVec2("offset", triangle->state.x, triangle->state.y);
-  craft->shader().setFloat("size", triangle->state.size);
-
   craft->setBackgroundColor(clearColor[0], clearColor[1], clearColor[2], 1.0f);
 
   ImGui::End();

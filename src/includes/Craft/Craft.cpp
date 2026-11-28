@@ -34,11 +34,16 @@ int Craft::start(WindowCfg cfg) {
 }
 
 int Craft::buildShader(const char *vertPath, const char *fragPath) {
-  _shader = std::make_unique<Shader>();
-  return _shader->build(vertPath, fragPath);
+  auto shader = std::make_unique<Shader>();
+  int result = shader->build(vertPath, fragPath);
+  if (result != 0)
+    return result;
+
+  _shaders.push_back(std::move(shader));
+  return 0;
 }
 
-Shader &Craft::shader() { return *_shader; }
+Shader &Craft::shader(size_t index) { return *_shaders.at(index); }
 
 GLFWwindow *Craft::getWindow() const { return window; }
 
