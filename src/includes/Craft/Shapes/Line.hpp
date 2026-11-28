@@ -30,8 +30,16 @@ public:
     glDrawArrays(GL_LINES, 0, 2);
   }
 
-  ~Line() {
-    glDeleteVertexArrays(1, &VAO);
-    glDeleteBuffers(1, &VBO);
+  void release() {
+    if (VAO != 0) {
+      glDeleteVertexArrays(1, &VAO);
+      VAO = 0;
+    }
+    if (VBO != 0) {
+      glDeleteBuffers(1, &VBO);
+      VBO = 0;
+    }
   }
+
+  ~Line() { release(); }
 };

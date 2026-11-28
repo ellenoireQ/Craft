@@ -3,6 +3,7 @@
 #include <imgui.h>
 
 void CraftPanel::draw() {
+  bool enabledGrid = grid->isEnabled();
   ImGui::Begin("DEBUG");
   ImGui::Text("FPS: %.1f", ImGui::GetIO().Framerate);
   ImGui::Separator();
@@ -10,6 +11,15 @@ void CraftPanel::draw() {
   ImGui::SliderFloat("XPos", &triangle->state.x, -10.0f, 10.0f);
   ImGui::SliderFloat("YPos", &triangle->state.y, -10.0f, 10.0f);
   ImGui::SliderFloat("Size", &triangle->state.size, 0.1f, 5.0f);
+  ImGui::PushStyleColor(ImGuiCol_CheckMark, ImVec4(1.0f, 1.0f, 1.0f, 1.0f));
+  if (ImGui::Checkbox("Enable plane", &enabledGrid)) {
+    if (enabledGrid) {
+      grid->enable();
+    } else {
+      grid->disable();
+    }
+  }
+  ImGui::PopStyleColor();
   if (ImGui::Button("Reset"))
     triangle->reset();
 

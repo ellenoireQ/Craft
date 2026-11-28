@@ -1,3 +1,4 @@
+#include "Craft/Grid.hpp"
 #include "Craft/Shader.hpp"
 #include <Craft/Craft.hpp>
 #include <Craft/Gui.hpp>
@@ -13,6 +14,7 @@ static float Y[] = {-1.0f, -0.0f, 0.0f,
 
 int main() {
   Craft craft;
+  Grid grid;
   if (craft.start({.title = "Craft", .width = 1200, .height = 1200}) != 0) {
     return -1;
   }
@@ -23,18 +25,14 @@ int main() {
   if (craft.buildShader("src/glsl/line.vert", "src/glsl/line.frag") != 0) {
     return -1;
   }
+  grid.setup(craft);
 
   Triangle triangle;
   triangle.setup();
 
-  Line line;
-  line.setup(craft.coord(1.0, 0.0, 0.0));
-  Line lines;
-  lines.setup(craft.coord(0.0, 1.0, 0.0));
-
   // IMGui setup
   Gui gui;
-  gui.init(craft.getWindow(), craft, triangle);
+  gui.init(craft.getWindow(), craft, triangle, grid);
 
   GLFWwindow *window = craft.getWindow();
 
@@ -64,13 +62,12 @@ int main() {
     triangle.draw();
 
     craft.shader(1).use();
-    line.draw();
-    lines.draw();
+    grid.draw();
 
     gui.endFrame();
   });
 
-  gui.shutdown();
+  grid.release();
   craft.terminate();
   return 0;
 }
