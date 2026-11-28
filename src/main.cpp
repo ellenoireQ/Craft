@@ -3,6 +3,13 @@
 #include <Craft/Gui.hpp>
 #include <Craft/Shapes/Line.hpp>
 #include <Craft/Shapes/Triangle.hpp>
+static float X[] = {-0.0f, -1.0f, 0.0f,
+
+                    0.0f,  1.0f,  0.0f};
+
+static float Y[] = {-1.0f, -0.0f, 0.0f,
+
+                    1.0f,  0.0f,  0.0f};
 
 int main() {
   Craft craft;
@@ -16,10 +23,14 @@ int main() {
   if (craft.buildShader("src/glsl/line.vert", "src/glsl/line.frag") != 0) {
     return -1;
   }
+
   Triangle triangle;
   triangle.setup();
+
   Line line;
-  line.setup();
+  line.setup(X, sizeof(X));
+  Line lines;
+  lines.setup(Y, sizeof(Y));
 
   // IMGui setup
   Gui gui;
@@ -54,6 +65,7 @@ int main() {
 
     craft.shader(1).use();
     line.draw();
+    lines.draw();
     gui.endFrame();
   });
 
