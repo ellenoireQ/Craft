@@ -11,6 +11,8 @@
 #include <utility>
 #include <vector>
 
+namespace craft {
+
 struct RGB {
   float r;
   float g;
@@ -104,3 +106,5 @@ public:
 
 #define dowith dowith([&]()
 };
+
+} // namespace craft

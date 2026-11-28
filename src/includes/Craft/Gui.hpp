@@ -12,6 +12,8 @@
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
 
+namespace craft {
+
 class Gui {
   std::unique_ptr<CraftPanel> craftPanel;
 
@@ -44,3 +46,5 @@ public:
     ImGui::DestroyContext();
   }
 };
+
+} // namespace craft

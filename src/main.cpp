@@ -5,6 +5,8 @@
 #include <Craft/Shapes/Line.hpp>
 #include <Craft/Shapes/Triangle.hpp>
 
+using namespace craft;
+
 int main() {
   Craft craft;
   Grid grid;

@@ -2,6 +2,8 @@
 
 #include <glad/glad.h>
 
+namespace craft {
+
 // Every single each vertex the size is 4 bytes (sizeof(float))
 // stride = vertIndex x 4
 // layout: {0, 4, 8}
@@ -57,3 +59,5 @@ public:
     glDeleteBuffers(1, &VBO);
   }
 };
+
+} // namespace craft

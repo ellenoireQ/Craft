@@ -5,6 +5,8 @@
 #include <memory>
 #include <vector>
 
+namespace craft {
+
 class Grid {
 private:
   bool state = false;
@@ -60,3 +62,5 @@ public:
       line->release();
   }
 };
+
+} // namespace craft

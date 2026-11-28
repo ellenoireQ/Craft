@@ -5,6 +5,8 @@
 #include <optional>
 #include <vector>
 
+namespace craft {
+
 // Line: Draw single line with coordinate needed
 class Line {
 private:
@@ -50,3 +52,5 @@ public:
 
   ~Line() { release(); }
 };
+
+} // namespace craft

@@ -9,6 +9,9 @@
  *
  * TODO: Make this feature work properly
  * */
+
+namespace craft {
+
 class Text {
 public:
   int init() {
@@ -35,3 +38,5 @@ public:
     return 0;
   }
 };
+
+} // namespace craft

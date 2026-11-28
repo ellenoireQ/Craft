@@ -6,4 +6,9 @@
  * - Scalar Multiplication
  * - Dot Product
  */
+
+namespace craft {
+
 // class Vec2 {};
+
+} // namespace craft

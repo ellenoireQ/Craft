@@ -6,6 +6,8 @@
 #include <iterator>
 #include <string>
 
+namespace craft {
+
 class Shader {
 private:
   unsigned int programId = 0;
@@ -76,3 +78,5 @@ public:
       glDeleteProgram(programId);
   }
 };
+
+} // namespace craft

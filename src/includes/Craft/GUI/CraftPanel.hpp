@@ -5,6 +5,8 @@
 #include "Craft/Shapes/Triangle.hpp"
 #include <imgui.h>
 
+namespace craft {
+
 class CraftPanel {
 private:
   Craft *craft;
@@ -41,3 +43,5 @@ public:
     ImGui::End();
   }
 };
+
+} // namespace craft
