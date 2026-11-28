@@ -1,17 +1,37 @@
 #pragma once
 #include "Craft/Craft.hpp"
 #include "Craft/Shapes/Line.hpp"
+#include <iostream>
+#include <memory>
+#include <vector>
 
 class Grid {
 private:
   bool state = false;
   Line lineX;
   Line lineY;
+  std::vector<std::unique_ptr<Line>> xPow;
+  std::vector<std::unique_ptr<Line>> yPow;
 
 public:
   void setup(Craft &craft) {
     lineX.setup(craft.coord(1.0, 0.0, 0.0));
     lineY.setup(craft.coord(0.0, 1.0, 0.0));
+
+    for (int i = -9; i <= 9; ++i) {
+      if (i == 0)
+        continue;
+
+      float position = i / 10.0f;
+
+      auto vertical = std::make_unique<Line>();
+      vertical->setup({position, -1.0f, 0.0f, position, 1.0f, 0.0f});
+      xPow.push_back(std::move(vertical));
+
+      auto horizontal = std::make_unique<Line>();
+      horizontal->setup({-1.0f, position, 0.0f, 1.0f, position, 0.0f});
+      yPow.push_back(std::move(horizontal));
+    }
   }
 
   void draw() {
@@ -20,6 +40,11 @@ public:
 
     lineX.draw(2.0f);
     lineY.draw(3.0f);
+
+    for (const auto &line : xPow)
+      line->draw();
+    for (const auto &line : yPow)
+      line->draw();
   }
 
   void enable() { state = true; }
@@ -29,5 +54,9 @@ public:
   void release() {
     lineX.release();
     lineY.release();
+    for (const auto &line : xPow)
+      line->release();
+    for (const auto &line : yPow)
+      line->release();
   }
 };
