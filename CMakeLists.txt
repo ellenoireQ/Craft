@@ -9,6 +9,8 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/glfw/glfw
     GIT_TAG 3.4
 )
+find_package(Freetype)
+
 set(GLFW_BUILD_DOCS OFF CACHE INTERNAL "")
 set(GLFW_BUILD_TESTS OFF CACHE INTERNAL "")
 set(GLFW_BUILD_EXAMPLES OFF CACHE INTERNAL "")
@@ -39,4 +41,4 @@ target_include_directories(craftz PRIVATE
     "${IMGUI_DIR}/backends"
 )
 
-target_link_libraries(craftz PRIVATE glfw)
+target_link_libraries(craftz PRIVATE glfw Freetype::Freetype)
