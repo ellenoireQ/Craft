@@ -4,13 +4,6 @@
 #include <Craft/Gui.hpp>
 #include <Craft/Shapes/Line.hpp>
 #include <Craft/Shapes/Triangle.hpp>
-static float X[] = {-0.0f, -1.0f, 0.0f,
-
-                    0.0f,  1.0f,  0.0f};
-
-static float Y[] = {-1.0f, -0.0f, 0.0f,
-
-                    1.0f,  0.0f,  0.0f};
 
 int main() {
   Craft craft;
