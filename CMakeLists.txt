@@ -20,10 +20,6 @@ add_executable(craftz
     src/main.cpp
     src/glad.c
     src/includes/load_glsl.cpp
-    src/includes/Craft/Craft.cpp
-    src/includes/Craft/Shader.cpp
-    src/includes/Craft/Gui.cpp
-    src/includes/Craft/GUI/CraftPanel.cpp
 
     # ImGui core
     ${IMGUI_DIR}/imgui.cpp

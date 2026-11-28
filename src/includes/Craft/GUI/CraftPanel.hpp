@@ -3,6 +3,7 @@
 #include "Craft/Craft.hpp"
 #include "Craft/Grid.hpp"
 #include "Craft/Shapes/Triangle.hpp"
+#include <imgui.h>
 
 class CraftPanel {
 private:
@@ -14,5 +15,29 @@ private:
 public:
   CraftPanel(Craft &craft, Triangle &triangle, Grid &grid)
       : craft(&craft), triangle(&triangle), grid(&grid) {}
-  void draw();
+  void draw() {
+    bool enabledGrid = grid->isEnabled();
+    ImGui::Begin("DEBUG");
+    ImGui::Text("FPS: %.1f", ImGui::GetIO().Framerate);
+    ImGui::Separator();
+    ImGui::ColorEdit3("Clear Color", clearColor);
+    ImGui::SliderFloat("XPos", &triangle->state.x, -10.0f, 10.0f);
+    ImGui::SliderFloat("YPos", &triangle->state.y, -10.0f, 10.0f);
+    ImGui::SliderFloat("Size", &triangle->state.size, 0.1f, 5.0f);
+    ImGui::PushStyleColor(ImGuiCol_CheckMark,
+                          ImVec4(1.0f, 1.0f, 1.0f, 1.0f));
+    if (ImGui::Checkbox("Enable plane", &enabledGrid)) {
+      if (enabledGrid)
+        grid->enable();
+      else
+        grid->disable();
+    }
+    ImGui::PopStyleColor();
+    if (ImGui::Button("Reset"))
+      triangle->reset();
+
+    craft->setBackgroundColor(clearColor[0], clearColor[1], clearColor[2],
+                              1.0f);
+    ImGui::End();
+  }
 };
