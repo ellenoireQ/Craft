@@ -4,9 +4,6 @@
 #include <glad/glad.h>
 
 // Line: Draw single line with coordinate needed
-
-// FIXME: When line drawn the line is going to Cube shape with X line stopped
-// to zero, not to X>0. Vice Versa
 class Line {
 private:
   unsigned int VAO = 0;
