@@ -1,5 +1,6 @@
 #include "Craft/Grid.hpp"
 #include "Craft/Shader.hpp"
+#include "Craft/Shapes/Cube.hpp"
 #include <Craft/Craft.hpp>
 #include <Craft/Gui.hpp>
 #include <Craft/Shapes/Line.hpp>
@@ -20,10 +21,15 @@ int main() {
   if (craft.buildShader("src/glsl/line.vert", "src/glsl/line.frag") != 0) {
     return -1;
   }
+  if (craft.buildShader("src/glsl/cube.vert", "src/glsl/cube.frag") != 0) {
+    return -1;
+  }
   grid.setup(craft);
 
   Triangle triangle;
   triangle.setup();
+  Cube cube;
+  cube.setup();
 
   // IMGui setup
   Gui gui;
@@ -51,12 +57,12 @@ int main() {
     if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
       triangle.reset();
 
-    craft.shader(0).use();
-    craft.shader(0).setVec2("offset", triangle.state.x, triangle.state.y);
-    craft.shader(0).setFloat("size", triangle.state.size);
-    triangle.draw();
+    craft.shader(2).use();
+    craft.shader(2).setVec2("offsetCube", cube.state.x, cube.state.y);
+    craft.shader(2).setFloat("sizeCube", cube.state.size);
+    // triangle.draw();
+    cube.draw();
 
-    craft.shader(1).use();
     grid.draw();
 
     gui.endFrame();
