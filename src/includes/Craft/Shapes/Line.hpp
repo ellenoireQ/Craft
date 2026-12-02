@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Craft/Craft.hpp"
 #include <cstddef>
 #include <glad/glad.h>
 #include <optional>
@@ -14,7 +15,7 @@ private:
   unsigned int VBO = 0;
 
 public:
-  void setup(std::vector<float> vertices) {
+  int setup(std::vector<float> vertices, Craft &craft) {
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
 
@@ -26,6 +27,14 @@ public:
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float),
                           (void *)0);
     glEnableVertexAttribArray(0);
+
+    return craft.m_register(Shapes{.id = 0,
+                                   .x = 0.0f,
+                                   .y = 0.0f,
+                                   .size = 1.0f,
+                                   .VBO = VBO,
+                                   .VAO = VAO,
+                                   .EBO = 0});
   }
 
   void draw(std::optional<float> thickness = std::nullopt) {

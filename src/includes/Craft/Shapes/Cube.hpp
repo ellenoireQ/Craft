@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Craft/Craft.hpp"
 #include <glad/glad.h>
 
 namespace craft {
@@ -27,7 +28,7 @@ private:
 public:
   CubeState state;
 
-  void setup() {
+  int setup(Craft &craft) {
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
     glGenBuffers(1, &EBO);
@@ -45,6 +46,14 @@ public:
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float),
                           (void *)0);
     glEnableVertexAttribArray(0);
+
+    return craft.m_register(Shapes{.id = 0,
+                                   .x = state.x,
+                                   .y = state.y,
+                                   .size = state.size,
+                                   .VBO = VBO,
+                                   .VAO = VAO,
+                                   .EBO = EBO});
   }
 
   void draw() {

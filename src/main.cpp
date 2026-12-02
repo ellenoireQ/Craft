@@ -24,12 +24,18 @@ int main() {
   if (craft.buildShader("src/glsl/cube.vert", "src/glsl/cube.frag") != 0) {
     return -1;
   }
-  grid.setup(craft);
+  if (grid.setup(craft) != 0) {
+    return -1;
+  }
 
   Triangle triangle;
-  triangle.setup();
+  if (triangle.setup(craft) != 0) {
+    return -1;
+  }
   Cube cube;
-  cube.setup();
+  if (cube.setup(craft) != 0) {
+    return -1;
+  }
 
   // IMGui setup
   Gui gui;

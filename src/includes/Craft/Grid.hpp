@@ -16,9 +16,10 @@ private:
   std::vector<std::unique_ptr<Line>> yPow;
 
 public:
-  void setup(Craft &craft) {
-    lineX.setup(craft.coord(1.0, 0.0, 0.0));
-    lineY.setup(craft.coord(0.0, 1.0, 0.0));
+  int setup(Craft &craft) {
+    if (lineX.setup(craft.coord(1.0, 0.0, 0.0), craft) != 0 ||
+        lineY.setup(craft.coord(0.0, 1.0, 0.0), craft) != 0)
+      return -1;
 
     for (int i = -9; i <= 9; ++i) {
       if (i == 0)
@@ -27,13 +28,18 @@ public:
       float position = i / 10.0f;
 
       auto vertical = std::make_unique<Line>();
-      vertical->setup({position, -1.0f, 0.0f, position, 1.0f, 0.0f});
+      if (vertical->setup({position, -1.0f, 0.0f, position, 1.0f, 0.0f},
+                          craft) != 0)
+        return -1;
       xPow.push_back(std::move(vertical));
 
       auto horizontal = std::make_unique<Line>();
-      horizontal->setup({-1.0f, position, 0.0f, 1.0f, position, 0.0f});
+      if (horizontal->setup({-1.0f, position, 0.0f, 1.0f, position, 0.0f},
+                            craft) != 0)
+        return -1;
       yPow.push_back(std::move(horizontal));
     }
+    return 0;
   }
 
   void draw() {

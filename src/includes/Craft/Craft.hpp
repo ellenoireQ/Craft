@@ -1,5 +1,6 @@
 #pragma once
 #include "Craft/Shader.hpp"
+#include <cstdint>
 #include <glad/glad.h>
 
 #include <GLFW/glfw3.h>
@@ -19,8 +20,20 @@ struct RGB {
   float b;
 };
 
+struct Shapes {
+  long id;
+  float x;
+  float y;
+  float size;
+
+  unsigned int VBO;
+  unsigned int VAO;
+  unsigned int EBO;
+};
+
 struct CraftContext {
   struct RGB bgColor;
+  std::vector<Shapes> shapes;
 };
 
 struct WindowCfg {
@@ -48,8 +61,8 @@ public:
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    window = glfwCreateWindow(cfg.width, cfg.height, cfg.title, nullptr,
-                              nullptr);
+    window =
+        glfwCreateWindow(cfg.width, cfg.height, cfg.title, nullptr, nullptr);
     if (window == nullptr) {
       glfwTerminate();
       return -1;
@@ -102,6 +115,17 @@ public:
                            std::optional<float> z = std::nullopt) {
     float zVal = z.value_or(0.0f);
     return {x, y, zVal, -x, -y, zVal};
+  }
+
+  int m_register(const Shapes &shape) {
+    if (!ctx)
+      return -1;
+
+    auto m_shape = shape;
+    m_shape.id = static_cast<long>(ctx->shapes.size()) + 1;
+
+    ctx->shapes.push_back(m_shape);
+    return 0;
   }
 
 #define dowith dowith([&]()
