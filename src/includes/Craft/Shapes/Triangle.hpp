@@ -20,6 +20,7 @@ public:
   Shapes shape;
 
   int setup(Craft &craft) {
+    shape.shape = CGL_TRIANGLE;
     glGenVertexArrays(1, &shape.VAO);
     glGenBuffers(1, &shape.VBO);
 

@@ -21,6 +21,7 @@ public:
   Shapes shape;
 
   int setup(Craft &craft) {
+    shape.shape = CGL_CUBE;
     glGenVertexArrays(1, &shape.VAO);
     glGenBuffers(1, &shape.VBO);
     glGenBuffers(1, &shape.EBO);

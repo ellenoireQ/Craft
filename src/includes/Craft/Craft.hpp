@@ -12,6 +12,12 @@
 
 namespace craft {
 
+enum ShapeType {
+  CGL_LINE,
+  CGL_TRIANGLE,
+  CGL_CUBE,
+};
+
 struct RGB {
   float r;
   float g;
@@ -28,6 +34,7 @@ struct ShapeState {
 struct Shapes {
   long id = 0;
   ShapeState state;
+  ShapeType shape;
 
   unsigned int VBO = 0;
   unsigned int VAO = 0;

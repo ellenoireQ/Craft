@@ -17,6 +17,7 @@ public:
   Shapes shape;
 
   int setup(std::vector<float> vertices, Craft &craft) {
+    shape.shape = CGL_LINE;
     glGenVertexArrays(1, &shape.VAO);
     glGenBuffers(1, &shape.VBO);
 
