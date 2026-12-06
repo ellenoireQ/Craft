@@ -63,13 +63,14 @@ int main() {
     if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
       triangle.reset();
 
-    craft.shader(2).use();
-    craft.shader(2).setVec2("offsetCube", cube.shape.state.x,
-                            cube.shape.state.y);
-    craft.shader(2).setFloat("sizeCube", cube.shape.state.size);
-    // triangle.draw();
-    cube.draw();
+    craft.shader(0).use();
+    craft.shader(0).setVec2("offset", triangle.shape.state.x,
+                            triangle.shape.state.y);
+    craft.shader(0).setFloat("size", triangle.shape.state.size);
+    triangle.draw();
+    // cube.draw();
 
+    craft.shader(1).use();
     grid.draw();
 
     gui.endFrame();
