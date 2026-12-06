@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Craft/Craft.hpp"
-#include <cstddef>
 #include <glad/glad.h>
 #include <optional>
 #include <vector>
