@@ -112,6 +112,10 @@ public:
     GLint location = glGetUniformLocation(programId, name);
     glUniform1f(location, value);
   }
+  void setMat4(const char *name, const float *value) {
+    GLint location = glGetUniformLocation(programId, name);
+    glUniformMatrix4fv(location, 1, GL_FALSE, value);
+  }
   ~Shader() {
     if (programId != 0)
       glDeleteProgram(programId);

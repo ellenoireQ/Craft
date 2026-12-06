@@ -84,6 +84,7 @@ public:
       return -1;
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+    glEnable(GL_DEPTH_TEST);
     return 0;
   }
 

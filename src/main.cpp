@@ -1,3 +1,4 @@
+#include "Craft/Camera.hpp"
 #include "Craft/Grid.hpp"
 #include "Craft/Shader.hpp"
 #include "Craft/Shapes/Cube.hpp"
@@ -37,6 +38,9 @@ int main() {
     return -1;
   }
 
+  OrbitCamera camera;
+  camera.attach(craft.getWindow());
+
   // IMGui setup
   Gui gui;
   gui.init(craft.getWindow(), craft, triangle, grid);
@@ -47,7 +51,15 @@ int main() {
   craft.dowith {
     gui.beginFrame();
     gui.draw();
-    glClear(GL_COLOR_BUFFER_BIT);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    int fbWidth = 0;
+    int fbHeight = 0;
+    glfwGetFramebufferSize(window, &fbWidth, &fbHeight);
+    camera.update(window, ImGui::GetIO().WantCaptureMouse);
+    const float aspect =
+        fbHeight > 0 ? static_cast<float>(fbWidth) / fbHeight : 1.0f;
+    const Mat4 viewProj = camera.viewProjection(aspect);
 
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
       glfwSetWindowShouldClose(window, true);
@@ -67,10 +79,12 @@ int main() {
     craft.shader(0).setVec2("offset", triangle.shape.state.x,
                             triangle.shape.state.y);
     craft.shader(0).setFloat("size", triangle.shape.state.size);
+    craft.shader(0).setMat4("uViewProj", viewProj.data());
     triangle.draw();
     // cube.draw();
 
     craft.shader(1).use();
+    craft.shader(1).setMat4("uViewProj", viewProj.data());
     grid.draw();
 
     gui.endFrame();

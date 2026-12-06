@@ -10,7 +10,7 @@ namespace craft {
 // layout: {0, 4, 8}
 static float vertices[] = {-0.5f, -0.5f, 0.0f, //
                            0.5f,  -0.5f, 0.0f, //
-                           0.0f,  0.5f,  1.0f};
+                           0.0f,  0.5f,  0.0f};
 
 class Triangle {
 private:

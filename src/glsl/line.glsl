@@ -2,9 +2,10 @@
 
 #ifdef VERTEX_SHADER
 layout (location = 0) in vec3 linePos;
+uniform mat4 uViewProj;
 
 void main(){
-  gl_Position = vec4(linePos, 1.0);
+  gl_Position = uViewProj * vec4(linePos, 1.0);
 }
 #endif
 
