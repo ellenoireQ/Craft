@@ -15,13 +15,13 @@ int main() {
     return -1;
   }
 
-  if (craft.buildShader("src/glsl/shader.vert", "src/glsl/shader.frag") != 0) {
+  if (craft.buildShader("src/glsl/shader.glsl") != 0) {
     return -1;
   }
-  if (craft.buildShader("src/glsl/line.vert", "src/glsl/line.frag") != 0) {
+  if (craft.buildShader("src/glsl/line.glsl") != 0) {
     return -1;
   }
-  if (craft.buildShader("src/glsl/cube.vert", "src/glsl/cube.frag") != 0) {
+  if (craft.buildShader("src/glsl/cube.glsl") != 0) {
     return -1;
   }
   if (grid.setup(craft) != 0) {

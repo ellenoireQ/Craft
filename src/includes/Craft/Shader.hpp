@@ -1,7 +1,7 @@
 #pragma once
 
-#include <glad/glad.h>
 #include <fstream>
+#include <glad/glad.h>
 #include <iostream>
 #include <iterator>
 #include <string>
@@ -33,24 +33,26 @@ private:
     return shader;
   }
 
-public:
-  int build(const char *vertPath, const char *fragPath) {
-    auto load = [](const char *path) {
-      std::ifstream file(path);
-      if (!file) {
-        return std::string{};
-      }
-      return std::string(std::istreambuf_iterator<char>(file),
-                         std::istreambuf_iterator<char>());
-    };
-
-    std::string vertSource = load(vertPath);
-    std::string fragSource = load(fragPath);
-    if (vertSource.empty() || fragSource.empty()) {
-      std::cout << "ERROR::SHADER::FILE_NOT_FOUND" << std::endl;
-      return -1;
+  static std::string load(const char *path) {
+    std::ifstream file(path);
+    if (!file) {
+      return std::string{};
     }
+    return std::string(std::istreambuf_iterator<char>(file),
+                       std::istreambuf_iterator<char>());
+  }
 
+  static std::string withDefine(std::string source, const char *define) {
+    size_t pos = 0;
+    if (source.compare(0, 8, "#version") == 0) {
+      pos = source.find('\n');
+      pos = (pos == std::string::npos) ? source.size() : pos + 1;
+    }
+    source.insert(pos, std::string("#define ") + define + "\n");
+    return source;
+  }
+
+  int link(const std::string &vertSource, const std::string &fragSource) {
     unsigned int vertShader = compile(vertSource, GL_VERTEX_SHADER);
     unsigned int fragShader = compile(fragSource, GL_FRAGMENT_SHADER);
     programId = glCreateProgram();
@@ -61,6 +63,43 @@ public:
     glDeleteShader(vertShader);
     glDeleteShader(fragShader);
     return 0;
+  }
+
+public:
+  int build(const char *vertPath, const char *fragPath) {
+    return build_with_define(vertPath, fragPath, nullptr);
+  }
+
+  int build_with_define(const char *vertPath, const char *fragPath,
+                        const char *define) {
+    std::string vertSource = load(vertPath);
+    std::string fragSource = load(fragPath);
+    if (vertSource.empty() || fragSource.empty()) {
+      std::cout << "ERROR::SHADER::FILE_NOT_FOUND" << std::endl;
+      return -1;
+    }
+
+    if (define != nullptr) {
+      vertSource = withDefine(vertSource, define);
+      fragSource = withDefine(fragSource, define);
+    }
+    return link(vertSource, fragSource);
+  }
+
+  int build_single(const char *path, const char *define = nullptr) {
+    std::string source = load(path);
+    if (source.empty()) {
+      std::cout << "ERROR::SHADER::FILE_NOT_FOUND" << std::endl;
+      return -1;
+    }
+
+    std::string vertSource = withDefine(source, "VERTEX_SHADER");
+    std::string fragSource = withDefine(source, "FRAGMENT_SHADER");
+    if (define != nullptr) {
+      vertSource = withDefine(vertSource, define);
+      fragSource = withDefine(fragSource, define);
+    }
+    return link(vertSource, fragSource);
   }
 
   void use() { glUseProgram(programId); }

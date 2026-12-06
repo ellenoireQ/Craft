@@ -99,6 +99,16 @@ public:
     return 0;
   }
 
+  int buildShader(const char *path) {
+    auto shader = std::make_unique<Shader>();
+    int result = shader->build_single(path);
+    if (result != 0)
+      return result;
+
+    _shaders.push_back(std::move(shader));
+    return 0;
+  }
+
   Shader &shader(size_t index = 0) { return *_shaders.at(index); }
 
   GLFWwindow *getWindow() const { return window; }
