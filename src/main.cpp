@@ -64,8 +64,9 @@ int main() {
       triangle.reset();
 
     craft.shader(2).use();
-    craft.shader(2).setVec2("offsetCube", cube.state.x, cube.state.y);
-    craft.shader(2).setFloat("sizeCube", cube.state.size);
+    craft.shader(2).setVec2("offsetCube", cube.shape.state.x,
+                            cube.shape.state.y);
+    craft.shader(2).setFloat("sizeCube", cube.shape.state.size);
     // triangle.draw();
     cube.draw();
 

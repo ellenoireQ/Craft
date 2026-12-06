@@ -1,12 +1,10 @@
 #pragma once
 #include "Craft/Shader.hpp"
-#include <cstdint>
 #include <glad/glad.h>
 
 #include <GLFW/glfw3.h>
+#include <algorithm>
 #include <cstddef>
-#include <functional>
-#include <iostream>
 #include <memory>
 #include <optional>
 #include <utility>
@@ -20,20 +18,26 @@ struct RGB {
   float b;
 };
 
-struct Shapes {
-  long id;
-  float x;
-  float y;
-  float size;
+struct ShapeState {
+  float x = 0.0f;
+  float y = 0.0f;
+  float size = 1.0f;
+};
 
-  unsigned int VBO;
-  unsigned int VAO;
-  unsigned int EBO;
+// Each shape owns its own Shapes instance; Craft only keeps a pointer to it.
+struct Shapes {
+  long id = 0;
+  ShapeState state;
+
+  unsigned int VBO = 0;
+  unsigned int VAO = 0;
+  unsigned int EBO = 0;
 };
 
 struct CraftContext {
   struct RGB bgColor;
-  std::vector<Shapes> shapes;
+  std::vector<Shapes *> shapes;
+  long nextId = 1;
 };
 
 struct WindowCfg {
@@ -117,16 +121,25 @@ public:
     return {x, y, zVal, -x, -y, zVal};
   }
 
-  int m_register(const Shapes &shape) {
+  // Assigns a unique id to the shape and registers it with this Craft.
+  int m_register(Shapes &shape) {
     if (!ctx)
       return -1;
 
-    auto m_shape = shape;
-    m_shape.id = static_cast<long>(ctx->shapes.size()) + 1;
-
-    ctx->shapes.push_back(m_shape);
+    shape.id = ctx->nextId++;
+    ctx->shapes.push_back(&shape);
     return 0;
   }
+
+  void m_unregister(const Shapes &shape) {
+    if (!ctx)
+      return;
+
+    auto &list = ctx->shapes;
+    list.erase(std::remove(list.begin(), list.end(), &shape), list.end());
+  }
+
+  const std::vector<Shapes *> &shapes() const { return ctx->shapes; }
 
 #define dowith dowith([&]()
 };

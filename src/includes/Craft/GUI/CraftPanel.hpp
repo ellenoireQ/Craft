@@ -23,9 +23,9 @@ public:
     ImGui::Text("FPS: %.1f", ImGui::GetIO().Framerate);
     ImGui::Separator();
     ImGui::ColorEdit3("Clear Color", clearColor);
-    ImGui::SliderFloat("XPos", &triangle->state.x, -10.0f, 10.0f);
-    ImGui::SliderFloat("YPos", &triangle->state.y, -10.0f, 10.0f);
-    ImGui::SliderFloat("Size", &triangle->state.size, 0.1f, 5.0f);
+    ImGui::SliderFloat("XPos", &triangle->shape.state.x, -10.0f, 10.0f);
+    ImGui::SliderFloat("YPos", &triangle->shape.state.y, -10.0f, 10.0f);
+    ImGui::SliderFloat("Size", &triangle->shape.state.size, 0.1f, 5.0f);
     ImGui::PushStyleColor(ImGuiCol_CheckMark,
                           ImVec4(1.0f, 1.0f, 1.0f, 1.0f));
     if (ImGui::Checkbox("Enable plane", &enabledGrid)) {
@@ -35,6 +35,10 @@ public:
         grid->disable();
     }
     ImGui::PopStyleColor();
+    ImGui::Separator();
+    ImGui::Text("Shapes: %zu", craft->shapes().size());
+    for (const Shapes *shape : craft->shapes())
+      ImGui::BulletText("id #%ld", shape->id);
     if (ImGui::Button("Reset"))
       triangle->reset();
 

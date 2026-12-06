@@ -11,16 +11,17 @@ namespace craft {
 // Line: Draw single line with coordinate needed
 class Line {
 private:
-  unsigned int VAO = 0;
-  unsigned int VBO = 0;
+  Craft *owner = nullptr;
 
 public:
-  int setup(std::vector<float> vertices, Craft &craft) {
-    glGenVertexArrays(1, &VAO);
-    glGenBuffers(1, &VBO);
+  Shapes shape;
 
-    glBindVertexArray(VAO);
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+  int setup(std::vector<float> vertices, Craft &craft) {
+    glGenVertexArrays(1, &shape.VAO);
+    glGenBuffers(1, &shape.VBO);
+
+    glBindVertexArray(shape.VAO);
+    glBindBuffer(GL_ARRAY_BUFFER, shape.VBO);
     glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float),
                  vertices.data(), GL_STATIC_DRAW);
 
@@ -28,19 +29,14 @@ public:
                           (void *)0);
     glEnableVertexAttribArray(0);
 
-    return craft.m_register(Shapes{.id = 0,
-                                   .x = 0.0f,
-                                   .y = 0.0f,
-                                   .size = 1.0f,
-                                   .VBO = VBO,
-                                   .VAO = VAO,
-                                   .EBO = 0});
+    owner = &craft;
+    return craft.m_register(shape);
   }
 
   void draw(std::optional<float> thickness = std::nullopt) {
     if (thickness.has_value())
       glLineWidth(thickness.value());
-    glBindVertexArray(VAO);
+    glBindVertexArray(shape.VAO);
     glDrawArrays(GL_LINES, 0, 2);
 
     if (thickness.has_value()) {
@@ -49,13 +45,17 @@ public:
   }
 
   void release() {
-    if (VAO != 0) {
-      glDeleteVertexArrays(1, &VAO);
-      VAO = 0;
+    if (owner) {
+      owner->m_unregister(shape);
+      owner = nullptr;
     }
-    if (VBO != 0) {
-      glDeleteBuffers(1, &VBO);
-      VBO = 0;
+    if (shape.VAO != 0) {
+      glDeleteVertexArrays(1, &shape.VAO);
+      shape.VAO = 0;
+    }
+    if (shape.VBO != 0) {
+      glDeleteBuffers(1, &shape.VBO);
+      shape.VBO = 0;
     }
   }
 

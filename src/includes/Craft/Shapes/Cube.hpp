@@ -13,33 +13,25 @@ static float verticesCube[] = {
 };
 static unsigned int indices[] = {0, 1, 3, 1, 2, 3};
 
-struct CubeState {
-  float x = 0.0f;
-  float y = 0.0f;
-  float size = 1.0f;
-};
-
 class Cube {
 private:
-  unsigned int VAO = 0;
-  unsigned int VBO = 0;
-  unsigned int EBO = 0;
+  Craft *owner = nullptr;
 
 public:
-  CubeState state;
+  Shapes shape;
 
   int setup(Craft &craft) {
-    glGenVertexArrays(1, &VAO);
-    glGenBuffers(1, &VBO);
-    glGenBuffers(1, &EBO);
+    glGenVertexArrays(1, &shape.VAO);
+    glGenBuffers(1, &shape.VBO);
+    glGenBuffers(1, &shape.EBO);
 
-    glBindVertexArray(VAO);
+    glBindVertexArray(shape.VAO);
 
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, shape.VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(verticesCube), verticesCube,
                  GL_STATIC_DRAW);
 
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, shape.EBO);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices,
                  GL_STATIC_DRAW);
 
@@ -47,36 +39,33 @@ public:
                           (void *)0);
     glEnableVertexAttribArray(0);
 
-    return craft.m_register(Shapes{.id = 0,
-                                   .x = state.x,
-                                   .y = state.y,
-                                   .size = state.size,
-                                   .VBO = VBO,
-                                   .VAO = VAO,
-                                   .EBO = EBO});
+    owner = &craft;
+    return craft.m_register(shape);
   }
 
   void draw() {
-    glBindVertexArray(VAO);
+    glBindVertexArray(shape.VAO);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
   }
 
   void move(float dx, float dy) {
-    state.x += dx;
-    state.y += dy;
+    shape.state.x += dx;
+    shape.state.y += dy;
   }
 
   void reset() {
-    state.x = 0.0f;
-    state.y = 0.0f;
-    state.size = 1.0f;
+    shape.state.x = 0.0f;
+    shape.state.y = 0.0f;
+    shape.state.size = 1.0f;
   }
 
   ~Cube() {
-    glDeleteVertexArrays(1, &VAO);
-    glDeleteBuffers(1, &VBO);
-    glDeleteBuffers(1, &EBO);
+    if (owner)
+      owner->m_unregister(shape);
+    glDeleteVertexArrays(1, &shape.VAO);
+    glDeleteBuffers(1, &shape.VBO);
+    glDeleteBuffers(1, &shape.EBO);
   }
 };
 
