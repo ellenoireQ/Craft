@@ -21,7 +21,6 @@ set(IMGUI_DIR "${PROJECT_SOURCE_DIR}/vendor/imgui")
 add_executable(craft
     src/main.cpp
     src/glad.c
-    src/includes/load_glsl.cpp
 
     # ImGui core
     ${IMGUI_DIR}/imgui.cpp
