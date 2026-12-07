@@ -28,7 +28,6 @@ add_executable(craft
     ${IMGUI_DIR}/imgui_draw.cpp
     ${IMGUI_DIR}/imgui_tables.cpp
     ${IMGUI_DIR}/imgui_widgets.cpp
-    ${IMGUI_DIR}/imgui_demo.cpp
 
     # ImGui backends (GLFW + OpenGL3)
     ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
