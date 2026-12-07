@@ -4,3 +4,4 @@ vendor/*
 .cache
 imgui.ini
 compile_commands.json
+.vscode
