@@ -18,7 +18,7 @@ FetchContent_MakeAvailable(glfw)
 
 set(IMGUI_DIR "${PROJECT_SOURCE_DIR}/vendor/imgui")
 
-add_executable(craftz
+add_executable(craft
     src/main.cpp
     src/glad.c
     src/includes/load_glsl.cpp
@@ -35,10 +35,10 @@ add_executable(craftz
     ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
 )
 
-target_include_directories(craftz PRIVATE
+target_include_directories(craft PRIVATE
     "${PROJECT_SOURCE_DIR}/src/includes"
     "${IMGUI_DIR}"
     "${IMGUI_DIR}/backends"
 )
 
-target_link_libraries(craftz PRIVATE glfw Freetype::Freetype)
+target_link_libraries(craft PRIVATE glfw Freetype::Freetype)
