@@ -24,7 +24,9 @@ public:
 
   Vec2 operator+(const Vec2 &n) { return Vec2(x + n.x, y + n.y); };
   Vec2 operator-(const Vec2 &n) { return Vec2(x - n.x, y - n.y); };
+  Vec2 operator*(const Vec2 &n) { return Vec2(x * n.x, y * n.y); };
   T operator[](std::size_t id) { return vec2[id]; };
+  T dot(const Vec2 &n) { return (x * n.x) + (y * n.y); };
   friend std::ostream &operator<<(std::ostream &os, const Vec2<T> &v) {
     return os << "(" << v.x << ", " << v.y << ")";
   }
