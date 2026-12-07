@@ -7,14 +7,14 @@
 #include <array>
 #include <cmath>
 
+#include "Math/Vec3.hpp"
+
 namespace craft {
 
 // Column-major 4x4 matrix, the layout expected by glUniformMatrix4fv.
 using Mat4 = std::array<float, 16>;
 
 class OrbitCamera {
-  using Vec3 = std::array<float, 3>;
-
   float yaw = 0.6f;
   float pitch = 0.4f;
   float distance = 6.0f;
@@ -25,21 +25,6 @@ class OrbitCamera {
 
   static void onScroll(GLFWwindow *, double, double yoffset) {
     scrollOffset += yoffset;
-  }
-
-  static Vec3 sub(const Vec3 &a, const Vec3 &b) {
-    return {a[0] - b[0], a[1] - b[1], a[2] - b[2]};
-  }
-  static float dot(const Vec3 &a, const Vec3 &b) {
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  }
-  static Vec3 cross(const Vec3 &a, const Vec3 &b) {
-    return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2],
-            a[0] * b[1] - a[1] * b[0]};
-  }
-  static Vec3 normalize(const Vec3 &a) {
-    float len = std::sqrt(dot(a, a));
-    return {a[0] / len, a[1] / len, a[2] / len};
   }
 
   static Mat4 multiply(const Mat4 &a, const Mat4 &b) {
@@ -66,22 +51,22 @@ class OrbitCamera {
   }
 
   static Mat4 lookAt(const Vec3 &eye, const Vec3 &center, const Vec3 &up) {
-    Vec3 f = normalize(sub(center, eye));
-    Vec3 s = normalize(cross(f, up));
-    Vec3 u = cross(s, f);
+    Vec3 f = (center - eye).normalize();
+    Vec3 s = f.cross(up).normalize();
+    Vec3 u = s.cross(f);
     Mat4 m{};
-    m[0] = s[0];
-    m[4] = s[1];
-    m[8] = s[2];
-    m[1] = u[0];
-    m[5] = u[1];
-    m[9] = u[2];
-    m[2] = -f[0];
-    m[6] = -f[1];
-    m[10] = -f[2];
-    m[12] = -dot(s, eye);
-    m[13] = -dot(u, eye);
-    m[14] = dot(f, eye);
+    m[0] = s.x;
+    m[4] = s.y;
+    m[8] = s.z;
+    m[1] = u.x;
+    m[5] = u.y;
+    m[9] = u.z;
+    m[2] = -f.x;
+    m[6] = -f.y;
+    m[10] = -f.z;
+    m[12] = -s.dot(eye);
+    m[13] = -u.dot(eye);
+    m[14] = f.dot(eye);
     m[15] = 1.0f;
     return m;
   }
