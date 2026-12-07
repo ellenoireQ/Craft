@@ -50,20 +50,20 @@ class OrbitCamera {
     return m;
   }
 
-  static Mat4 lookAt(const Vec3 &eye, const Vec3 &center, const Vec3 &up) {
-    Vec3 f = (center - eye).normalize();
-    Vec3 s = f.cross(up).normalize();
-    Vec3 u = s.cross(f);
+  static Mat4 lookAt(const Vec3<float> &eye, const Vec3<float> &center, const Vec3<float> &up) {
+    Vec3<float> f = (center - eye).normalize();
+    Vec3<float> s = f.cross(up).normalize();
+    Vec3<float> u = s.cross(f);
     Mat4 m{};
-    m[0] = s.x;
-    m[4] = s.y;
-    m[8] = s.z;
-    m[1] = u.x;
-    m[5] = u.y;
-    m[9] = u.z;
-    m[2] = -f.x;
-    m[6] = -f.y;
-    m[10] = -f.z;
+    m[0] = s[0];
+    m[4] = s[1];
+    m[8] = s[2];
+    m[1] = u[0];
+    m[5] = u[1];
+    m[9] = u[2];
+    m[2] = -f[0];
+    m[6] = -f[1];
+    m[10] = -f[2];
     m[12] = -s.dot(eye);
     m[13] = -u.dot(eye);
     m[14] = f.dot(eye);
@@ -104,7 +104,7 @@ public:
   }
 
   Mat4 viewProjection(float aspect) const {
-    Vec3 eye = {distance * std::cos(pitch) * std::sin(yaw),
+    Vec3<float> eye = {distance * std::cos(pitch) * std::sin(yaw),
                 distance * std::sin(pitch),
                 distance * std::cos(pitch) * std::cos(yaw)};
     return multiply(perspective(0.785398f, aspect, 0.1f, 100.0f),
