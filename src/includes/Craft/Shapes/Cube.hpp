@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Craft/Craft.hpp"
+#include <Craft/Craft.hpp>
 #include <glad/glad.h>
 
 namespace craft {

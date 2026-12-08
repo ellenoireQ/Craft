@@ -1,7 +1,6 @@
 #pragma once
-#include "Craft/Craft.hpp"
-#include "Craft/Shapes/Line.hpp"
-#include <iostream>
+#include <Craft/Craft.hpp>
+#include <Craft/Shapes/Line.hpp>
 #include <memory>
 #include <vector>
 

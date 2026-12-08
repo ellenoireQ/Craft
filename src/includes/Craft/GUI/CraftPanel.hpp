@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Craft/Craft.hpp"
-#include "Craft/Grid.hpp"
-#include "Craft/Shapes/Triangle.hpp"
+#include <Craft/Craft.hpp>
+#include <Craft/Grid.hpp>
+#include <Craft/Shapes/Triangle.hpp>
 #include <imgui.h>
 
 namespace craft {

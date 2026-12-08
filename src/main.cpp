@@ -1,7 +1,7 @@
-#include "Craft/Camera.hpp"
-#include "Craft/Grid.hpp"
-#include "Craft/Shader.hpp"
-#include "Craft/Shapes/Cube.hpp"
+#include <Craft/Camera.hpp>
+#include <Craft/Grid.hpp>
+#include <Craft/Shader.hpp>
+#include <Craft/Shapes/Cube.hpp>
 #include <Craft/Craft.hpp>
 #include <Craft/Gui.hpp>
 #include <Craft/Shapes/Line.hpp>

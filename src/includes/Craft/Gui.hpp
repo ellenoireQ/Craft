@@ -3,9 +3,9 @@
 //
 #include <GLFW/glfw3.h>
 
-#include "Craft/Grid.hpp"
-#include "GUI/CraftPanel.hpp"
-#include "Shapes/Triangle.hpp"
+#include <Craft/Grid.hpp>
+#include <Craft/GUI/CraftPanel.hpp>
+#include <Craft/Shapes/Triangle.hpp>
 
 #include <memory>
 #include <imgui.h>
