@@ -108,6 +108,10 @@ public:
     GLint location = glGetUniformLocation(programId, name);
     glUniform2f(location, x, y);
   }
+  void setVec4(const char *name, float x, float y, float z, float k) {
+    GLint location = glGetUniformLocation(programId, name);
+    glUniform4f(location, x, y, z, k);
+  }
   void setFloat(const char *name, float value) {
     GLint location = glGetUniformLocation(programId, name);
     glUniform1f(location, value);
