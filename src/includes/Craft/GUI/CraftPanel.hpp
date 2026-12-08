@@ -7,11 +7,16 @@
 
 namespace craft {
 
+struct Panel {
+  Shapes *obj = nullptr;
+};
+
 class CraftPanel {
 private:
   Craft *craft;
   Triangle *triangle;
   Grid *grid;
+  Panel panel;
   float clearColor[3] = {1.0f, 1.0f, 1.0f};
 
 public:
@@ -35,6 +40,27 @@ public:
     }
     ImGui::PopStyleColor();
     ImGui::Separator();
+
+    auto items = craft->shapes();
+    static int selectedIndex = 0;
+
+    if (ImGui::BeginCombo("Select Shape",
+                          items[selectedIndex]->label.c_str())) {
+      for (int i = 0; i < items.size(); ++i) {
+        const bool isSelected = (selectedIndex == i);
+
+        if (ImGui::Selectable(items[i]->label.c_str(), isSelected)) {
+          selectedIndex = i;
+          panel.obj = items[selectedIndex];
+        }
+
+        if (isSelected) {
+          ImGui::SetItemDefaultFocus();
+        }
+      }
+      ImGui::EndCombo();
+    }
+
     ImGui::Text("Shapes: %zu", craft->shapes().size());
     for (const Shapes *shape : craft->shapes())
       if (shape->shape != CGL_LINE)
