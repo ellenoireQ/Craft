@@ -19,6 +19,7 @@ private:
   Panel panel;
   bool showDebug = true;
   float clearColor[3] = {1.0f, 1.0f, 1.0f};
+  float triangleColor[4] = {1.0f, 0.5f, 0.2f, 1.0f};
 
 public:
   CraftPanel(Craft &craft, Triangle &triangle, Grid &grid)
@@ -69,6 +70,12 @@ public:
         ImGui::SliderFloat("Size", &triangle->shape.state.size, 0.1f, 5.0f);
         if (ImGui::Button("Reset"))
           triangle->reset();
+
+        ImGui::ColorEdit4("Choose a colors", triangleColor);
+        craft->shader(0).use();
+        craft->shader(0).setVec4("uFragColor", triangleColor[0],
+                                 triangleColor[1], triangleColor[2],
+                                 triangleColor[3]);
       }
 
       if (ImGui::CollapsingHeader("Shapes", ImGuiTreeNodeFlags_DefaultOpen)) {
