@@ -20,8 +20,9 @@ private:
 public:
   Shapes shape;
 
-  int setup(Craft &craft) {
+  int setup(Craft &craft, int shader_id) {
     shape.shape = CGL_CUBE;
+    shape.shader_id = shader_id;
     glGenVertexArrays(1, &shape.VAO);
     glGenBuffers(1, &shape.VBO);
     glGenBuffers(1, &shape.EBO);
@@ -41,6 +42,7 @@ public:
     glEnableVertexAttribArray(0);
 
     owner = &craft;
+    std::cout << shape.shader_id << std::endl;
     return craft.m_register(shape);
   }
 

@@ -15,8 +15,9 @@ private:
 public:
   Shapes shape;
 
-  int setup(std::vector<float> vertices, Craft &craft) {
+  int setup(std::vector<float> vertices, Craft &craft, int shader_id) {
     shape.shape = CGL_LINE;
+    shape.shader_id = shader_id;
     glGenVertexArrays(1, &shape.VAO);
     glGenBuffers(1, &shape.VBO);
 
@@ -30,6 +31,7 @@ public:
     glEnableVertexAttribArray(0);
 
     owner = &craft;
+    std::cout << shader_id << std::endl;
     return craft.m_register(shape);
   }
 

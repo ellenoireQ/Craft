@@ -16,25 +16,23 @@ int main() {
     return -1;
   }
 
-  if (craft.buildShader("src/glsl/shader.glsl") != 0) {
+  int triangleShader = craft.buildShader("src/glsl/shader.glsl");
+  int lineShader = craft.buildShader("src/glsl/line.glsl");
+  int cubeShader = craft.buildShader("src/glsl/cube.glsl");
+  if (triangleShader < 0 || lineShader < 0 || cubeShader < 0) {
     return -1;
   }
-  if (craft.buildShader("src/glsl/line.glsl") != 0) {
-    return -1;
-  }
-  if (craft.buildShader("src/glsl/cube.glsl") != 0) {
-    return -1;
-  }
-  if (grid.setup(craft) != 0) {
+
+  if (grid.setup(craft, lineShader) != 0) {
     return -1;
   }
 
   Triangle triangle;
-  if (triangle.setup(craft) != 0) {
+  if (triangle.setup(craft, triangleShader) != 0) {
     return -1;
   }
   Cube cube;
-  if (cube.setup(craft) != 0) {
+  if (cube.setup(craft, cubeShader) != 0) {
     return -1;
   }
 
@@ -75,16 +73,16 @@ int main() {
     if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
       triangle.reset();
 
-    craft.shader(0).use();
-    craft.shader(0).setVec2("offset", triangle.shape.state.x,
-                            triangle.shape.state.y);
-    craft.shader(0).setFloat("size", triangle.shape.state.size);
-    craft.shader(0).setMat4("uViewProj", viewProj.data());
+    craft.shader(triangleShader).use();
+    craft.shader(triangleShader)
+        .setVec2("offset", triangle.shape.state.x, triangle.shape.state.y);
+    craft.shader(triangleShader).setFloat("size", triangle.shape.state.size);
+    craft.shader(triangleShader).setMat4("uViewProj", viewProj.data());
     triangle.draw();
     // cube.draw();
 
-    craft.shader(1).use();
-    craft.shader(1).setMat4("uViewProj", viewProj.data());
+    craft.shader(lineShader).use();
+    craft.shader(lineShader).setMat4("uViewProj", viewProj.data());
     grid.draw();
 
     gui.endFrame();

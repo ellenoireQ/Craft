@@ -40,6 +40,7 @@ struct Shapes {
   unsigned int VBO = 0;
   unsigned int VAO = 0;
   unsigned int EBO = 0;
+  long shader_id = 0;
 };
 
 struct CraftContext {
@@ -90,15 +91,16 @@ public:
   }
 
   // Build and store a shader owned by this Craft instance.
-  // Returns 0 on success, -1 on failure.
+  // Returns its index, or -1 on failure.
   int buildShader(const char *vertPath, const char *fragPath) {
     auto shader = std::make_unique<Shader>();
     int result = shader->build(vertPath, fragPath);
     if (result != 0)
       return result;
 
+    int shaderIndex = static_cast<int>(_shaders.size());
     _shaders.push_back(std::move(shader));
-    return 0;
+    return shaderIndex;
   }
 
   int buildShader(const char *path) {
@@ -107,8 +109,9 @@ public:
     if (result != 0)
       return result;
 
+    int shaderIndex = static_cast<int>(_shaders.size());
     _shaders.push_back(std::move(shader));
-    return 0;
+    return shaderIndex;
   }
 
   Shader &shader(size_t index = 0) { return *_shaders.at(index); }
