@@ -33,6 +33,7 @@ struct ShapeState {
 // Each shape owns its own Shapes instance; Craft only keeps a pointer to it.
 struct Shapes {
   long id = 0;
+  std::string label;
   ShapeState state;
   ShapeType shape;
 
@@ -145,6 +146,14 @@ public:
       return -1;
 
     shape.id = ctx->nextId++;
+    auto shape_label = (shape.shape == ShapeType::CGL_CUBE) ? "CGL_CUBE"
+                       : (shape.shape == ShapeType::CGL_TRIANGLE)
+                           ? "CGL_TRIANGLE"
+                           : "NULL";
+
+    shape.label =
+        std::string("obj_") + shape_label + "_" + std::to_string(shape.id);
+
     ctx->shapes.push_back(&shape);
     return 0;
   }
