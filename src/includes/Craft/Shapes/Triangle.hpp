@@ -35,7 +35,9 @@ public:
     glEnableVertexAttribArray(0);
 
     owner = &craft;
+#ifdef CRAFT_ENABLE_LOGGING
     std::cout << shape.shader_id << std::endl;
+#endif
     return craft.m_register(shape);
   }
 
