@@ -3,8 +3,6 @@
 #include <Craft/Grid.hpp>
 #include <Craft/Gui.hpp>
 #include <Craft/Shader.hpp>
-
-#define CRAFT_ENABLE_LOGGING 1
 #include <Craft/Shapes/Cube.hpp>
 #include <Craft/Shapes/Line.hpp>
 #include <Craft/Shapes/Triangle.hpp>

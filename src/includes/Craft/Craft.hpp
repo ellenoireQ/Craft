@@ -1,4 +1,5 @@
 #pragma once
+#include <Craft/Logger.hpp>
 #include <Craft/Shader.hpp>
 #include <glad/glad.h>
 

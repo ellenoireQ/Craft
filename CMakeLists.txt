@@ -11,6 +11,8 @@ FetchContent_Declare(
 )
 find_package(Freetype)
 
+option(CRAFT_ENABLE_LOGGING "Enable CRAFT_LOG output" ON)
+
 set(GLFW_BUILD_DOCS OFF CACHE INTERNAL "")
 set(GLFW_BUILD_TESTS OFF CACHE INTERNAL "")
 set(GLFW_BUILD_EXAMPLES OFF CACHE INTERNAL "")
@@ -40,3 +42,7 @@ target_include_directories(craft PRIVATE
 )
 
 target_link_libraries(craft PRIVATE glfw Freetype::Freetype)
+
+if(CRAFT_ENABLE_LOGGING)
+    target_compile_definitions(craft PRIVATE CRAFT_ENABLE_LOGGING)
+endif()

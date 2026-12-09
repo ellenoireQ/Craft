@@ -31,7 +31,7 @@ public:
     glEnableVertexAttribArray(0);
 
     owner = &craft;
-    std::cout << shader_id << std::endl;
+    CRAFT_LOG("shader_id: " << shader_id);
     return craft.m_register(shape);
   }
 
