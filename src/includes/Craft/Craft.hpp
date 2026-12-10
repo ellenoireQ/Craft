@@ -1,12 +1,12 @@
 #pragma once
 #include <Craft/Logger.hpp>
+#include <Craft/Pointer.hpp>
 #include <Craft/Shader.hpp>
 #include <glad/glad.h>
 
 #include <GLFW/glfw3.h>
 #include <algorithm>
 #include <cstddef>
-#include <memory>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -59,8 +59,8 @@ struct WindowCfg {
 class Craft {
 private:
   GLFWwindow *window = nullptr;
-  std::unique_ptr<CraftContext> ctx;
-  std::vector<std::unique_ptr<Shader>> _shaders;
+  Pointer<CraftContext> ctx;
+  std::vector<Pointer<Shader>> _shaders;
 
   static void framebuffer_size_callback(GLFWwindow *, int width, int height) {
     glViewport(0, 0, width, height);
@@ -68,7 +68,6 @@ private:
 
 public:
   int start(WindowCfg cfg) {
-    ctx = std::make_unique<CraftContext>();
     ctx->bgColor = RGB{1.0f, 1.0f, 1.0f};
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -94,7 +93,7 @@ public:
   // Build and store a shader owned by this Craft instance.
   // Returns its index, or -1 on failure.
   int buildShader(const char *vertPath, const char *fragPath) {
-    auto shader = std::make_unique<Shader>();
+    Pointer<Shader> shader;
     int result = shader->build(vertPath, fragPath);
     if (result != 0)
       return result;
@@ -105,7 +104,7 @@ public:
   }
 
   int buildShader(const char *path) {
-    auto shader = std::make_unique<Shader>();
+    Pointer<Shader> shader;
     int result = shader->build_single(path);
     if (result != 0)
       return result;
