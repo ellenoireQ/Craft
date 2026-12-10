@@ -3,21 +3,21 @@
 //
 #include <GLFW/glfw3.h>
 
-#include <Craft/Grid.hpp>
 #include <Craft/GUI/CraftPanel.hpp>
+#include <Craft/Grid.hpp>
 #include <Craft/Shapes/Triangle.hpp>
 
-#include <memory>
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
+#include <memory>
 
 namespace craft {
 
 class Gui {
-  std::unique_ptr<CraftPanel> craftPanel;
 
 public:
+  std::unique_ptr<CraftPanel> craftPanel;
   void init(GLFWwindow *window, Craft &craft, Triangle &triangle, Grid &grid) {
     craftPanel = std::make_unique<CraftPanel>(craft, triangle, grid);
 

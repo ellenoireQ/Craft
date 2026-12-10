@@ -2,6 +2,7 @@
 
 #include <Craft/Craft.hpp>
 #include <Craft/Grid.hpp>
+#include <Craft/Logger.hpp>
 #include <Craft/Shapes/Triangle.hpp>
 #include <imgui.h>
 
@@ -17,6 +18,7 @@ private:
   Triangle *triangle;
   Grid *grid;
   Panel panel;
+  std::vector<Triangle> t_x;
   bool showDebug = true;
   float clearColor[3] = {1.0f, 1.0f, 1.0f};
   float triangleColor[4] = {1.0f, 0.5f, 0.2f, 1.0f};
@@ -24,6 +26,8 @@ private:
 public:
   CraftPanel(Craft &craft, Triangle &triangle, Grid &grid)
       : craft(&craft), triangle(&triangle), grid(&grid) {}
+
+  std::vector<Triangle> getShapes() { return t_x; }
 
   void draw() {
     bool enabledGrid = grid->isEnabled();
@@ -77,7 +81,17 @@ public:
         if (ImGui::BeginTable("Shapes", 3)) {
           ImGui::TableNextColumn();
           if (ImGui::Button("Triangle")) {
-            triangle->reset();
+            Triangle t_xt;
+            int triangleShader = craft->buildShader("src/glsl/shader.glsl");
+            if (t_xt.setup(*craft, triangleShader) != 0) {
+              CRAFT_LOG("Object Spawner: returning " << -1);
+            }
+            t_x.push_back(t_xt);
+            if (t_xt.draw()) {
+              CRAFT_LOG("Object Spawner: spawning a triangle is successful");
+              t_xt.shape.state.x = 1.553f;
+              CRAFT_LOG(t_xt.shape.state.x);
+            }
           }
           if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("Draw a Triangle");

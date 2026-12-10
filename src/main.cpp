@@ -85,6 +85,10 @@ int main() {
     craft.shader(lineShader).setMat4("uViewProj", viewProj.data());
     grid.draw();
 
+    for (auto shape : gui.craftPanel->getShapes()) {
+      shape.draw();
+    }
+
     gui.endFrame();
   });
 
