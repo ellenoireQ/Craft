@@ -19,6 +19,7 @@ private:
 
 public:
   Shapes shape;
+  bool isAvailable = false;
 
   int setup(Craft &craft, int shader_id) {
     shape.shape = CGL_CUBE;
@@ -43,7 +44,9 @@ public:
 
     owner = &craft;
     CRAFT_LOG("shader_id: " << shape.shader_id);
-    return craft.m_register(shape);
+    int result = craft.m_register(shape);
+    isAvailable = result == 0;
+    return result;
   }
 
   void draw() {

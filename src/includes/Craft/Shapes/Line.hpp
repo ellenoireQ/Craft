@@ -14,6 +14,7 @@ private:
 
 public:
   Shapes shape;
+  bool isAvailable = false;
 
   int setup(std::vector<float> vertices, Craft &craft, int shader_id) {
     shape.shape = CGL_LINE;
@@ -32,7 +33,9 @@ public:
 
     owner = &craft;
     CRAFT_LOG("shader_id: " << shader_id);
-    return craft.m_register(shape);
+    int result = craft.m_register(shape);
+    isAvailable = result == 0;
+    return result;
   }
 
   void draw(std::optional<float> thickness = std::nullopt) {
@@ -47,6 +50,7 @@ public:
   }
 
   void release() {
+    isAvailable = false;
     if (owner) {
       owner->m_unregister(shape);
       owner = nullptr;
