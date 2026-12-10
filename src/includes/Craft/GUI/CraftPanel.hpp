@@ -64,7 +64,45 @@ public:
         ImGui::PopStyleColor();
       }
 
-      if (ImGui::CollapsingHeader("Triangle", ImGuiTreeNodeFlags_DefaultOpen)) {
+      /**
+       * ID: "Object Spawner"
+       * Spawn a object with different shapes type in one place
+       *
+       * TODO: Creating a feature to drawing shapes, targeted features:
+       * - Drawing a shapes with current mouse pointer location
+       * - Creating and deleting the shapes
+       */
+      if (ImGui::CollapsingHeader("Draw shapes",
+                                  ImGuiTreeNodeFlags_DefaultOpen)) {
+        if (ImGui::BeginTable("Shapes", 3)) {
+          ImGui::TableNextColumn();
+          if (ImGui::Button("Triangle")) {
+            triangle->reset();
+          }
+          if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Draw a Triangle");
+          }
+
+          ImGui::TableNextColumn();
+          if (ImGui::Button("Cube")) {
+          }
+          if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Draw a Cube");
+          }
+
+          ImGui::TableNextColumn();
+          if (ImGui::Button("Line")) {
+          }
+          if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Draw a Line");
+          }
+
+          ImGui::EndTable();
+        }
+      }
+
+      if (ImGui::CollapsingHeader("Triangles",
+                                  ImGuiTreeNodeFlags_DefaultOpen)) {
         ImGui::SliderFloat("XPos", &triangle->shape.state.x, -10.0f, 10.0f);
         ImGui::SliderFloat("YPos", &triangle->shape.state.y, -10.0f, 10.0f);
         ImGui::SliderFloat("Size", &triangle->shape.state.size, 0.1f, 5.0f);
