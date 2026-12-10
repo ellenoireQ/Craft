@@ -18,7 +18,7 @@ private:
   Triangle *triangle;
   Grid *grid;
   Panel panel;
-  std::vector<Triangle> t_x;
+  std::vector<Pointer<Triangle>> t_x;
   bool showDebug = true;
   float clearColor[3] = {1.0f, 1.0f, 1.0f};
   float triangleColor[4] = {1.0f, 0.5f, 0.2f, 1.0f};
@@ -27,7 +27,7 @@ public:
   CraftPanel(Craft &craft, Triangle &triangle, Grid &grid)
       : craft(&craft), triangle(&triangle), grid(&grid) {}
 
-  std::vector<Triangle> getShapes() { return t_x; }
+  std::vector<Pointer<Triangle>> &getShapes() { return t_x; }
 
   void draw() {
     bool enabledGrid = grid->isEnabled();
@@ -73,7 +73,7 @@ public:
        * Spawn a object with different shapes type in one place
        *
        * TODO: Creating a feature to drawing shapes, targeted features:
-       * - Drawing a shapes with current mouse pointer location
+       * - [x] Drawing a shapes with current mouse pointer location
        * - Creating and deleting the shapes
        */
       if (ImGui::CollapsingHeader("Draw shapes",
@@ -81,16 +81,14 @@ public:
         if (ImGui::BeginTable("Shapes", 3)) {
           ImGui::TableNextColumn();
           if (ImGui::Button("Triangle")) {
-            Triangle t_xt;
+            auto t_xt = Pointer<Triangle>();
             int triangleShader = craft->buildShader("src/glsl/shader.glsl");
-            if (t_xt.setup(*craft, triangleShader) != 0) {
+            if (t_xt->setup(*craft, triangleShader) != 0) {
               CRAFT_LOG("Object Spawner: returning " << -1);
-            }
-            t_x.push_back(t_xt);
-            if (t_xt.draw()) {
+            } else {
+              t_xt->shape.state.x = 1.553f;
+              t_x.push_back(std::move(t_xt));
               CRAFT_LOG("Object Spawner: spawning a triangle is successful");
-              t_xt.shape.state.x = 1.553f;
-              CRAFT_LOG(t_xt.shape.state.x);
             }
           }
           if (ImGui::IsItemHovered()) {

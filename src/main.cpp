@@ -85,15 +85,18 @@ int main() {
     craft.shader(lineShader).setMat4("uViewProj", viewProj.data());
     grid.draw();
 
-    for (auto shape : gui.craftPanel->getShapes()) {
-      craft.shader(shape.shape.shader_id).use();
-      craft.shader(shape.shape.shader_id)
-          .setFloat("size", triangle.shape.state.size);
-      craft.shader(shape.shape.shader_id).setMat4("uViewProj", viewProj.data());
+    for (auto &shape : gui.craftPanel->getShapes()) {
+      craft.shader(shape->shape.shader_id).use();
+      craft.shader(shape->shape.shader_id)
+          .setVec2("offset", shape->shape.state.x, shape->shape.state.y);
+      craft.shader(shape->shape.shader_id)
+          .setFloat("size", shape->shape.state.size);
+      craft.shader(shape->shape.shader_id)
+          .setMat4("uViewProj", viewProj.data());
 
-      craft.shader(shape.shape.shader_id)
+      craft.shader(shape->shape.shader_id)
           .setVec4("uFragColor", 1.0f, 0.5f, 0.2f, 1.0f);
-      shape.draw();
+      shape->draw();
     }
 
     gui.endFrame();
