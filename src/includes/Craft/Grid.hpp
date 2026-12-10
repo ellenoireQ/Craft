@@ -1,7 +1,6 @@
 #pragma once
 #include <Craft/Craft.hpp>
 #include <Craft/Shapes/Line.hpp>
-#include <memory>
 #include <vector>
 
 namespace craft {
@@ -11,8 +10,8 @@ private:
   bool state = false;
   Line lineX;
   Line lineY;
-  std::vector<std::unique_ptr<Line>> xPow;
-  std::vector<std::unique_ptr<Line>> yPow;
+  std::vector<Pointer<Line>> xPow;
+  std::vector<Pointer<Line>> yPow;
 
 public:
   int setup(Craft &craft, int shader_id) {
@@ -26,13 +25,13 @@ public:
 
       float position = i / 10.0f;
 
-      auto vertical = std::make_unique<Line>();
+      auto vertical = Pointer<Line>();
       if (vertical->setup({position, -1.0f, 0.0f, position, 1.0f, 0.0f}, craft,
                           shader_id) != 0)
         return -1;
       xPow.push_back(std::move(vertical));
 
-      auto horizontal = std::make_unique<Line>();
+      auto horizontal = Pointer<Line>();
       if (horizontal->setup({-1.0f, position, 0.0f, 1.0f, position, 0.0f},
                             craft, shader_id) != 0)
         return -1;
@@ -48,9 +47,9 @@ public:
     lineX.draw(2.0f);
     lineY.draw(3.0f);
 
-    for (const auto &line : xPow)
+    for (auto &line : xPow)
       line->draw();
-    for (const auto &line : yPow)
+    for (auto &line : yPow)
       line->draw();
   }
 
@@ -61,9 +60,9 @@ public:
   void release() {
     lineX.release();
     lineY.release();
-    for (const auto &line : xPow)
+    for (auto &line : xPow)
       line->release();
-    for (const auto &line : yPow)
+    for (auto &line : yPow)
       line->release();
   }
 };
