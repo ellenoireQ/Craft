@@ -18,8 +18,8 @@ class Gui {
 
 public:
   std::unique_ptr<CraftPanel> craftPanel;
-  void init(GLFWwindow *window, Craft &craft, Shape &triangle, Grid &grid) {
-    craftPanel = std::make_unique<CraftPanel>(craft, triangle, grid);
+  void init(GLFWwindow *window, Craft &craft, Grid &grid) {
+    craftPanel = std::make_unique<CraftPanel>(craft, grid);
 
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();

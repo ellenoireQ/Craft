@@ -26,8 +26,7 @@ private:
   float triangleColor[4] = {1.0f, 0.5f, 0.2f, 1.0f};
 
 public:
-  CraftPanel(Craft &craft, Shape &triangle, Grid &grid)
-      : craft(&craft), triangle(&triangle), grid(&grid) {}
+  CraftPanel(Craft &craft, Grid &grid) : craft(&craft), grid(&grid) {}
 
   std::vector<Pointer<Shape>> &getShapes() { return t_x; }
 
@@ -120,7 +119,6 @@ public:
           ImGui::SliderFloat("XPos", &panel.obj->state.x, -10.0f, 10.0f);
           ImGui::SliderFloat("YPos", &panel.obj->state.y, -10.0f, 10.0f);
           ImGui::SliderFloat("Size", &panel.obj->state.size, 0.1f, 5.0f);
-
         }
 
         if (ImGui::Button("Reset"))

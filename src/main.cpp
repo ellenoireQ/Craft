@@ -15,23 +15,12 @@ int main() {
     return -1;
   }
 
-  int triangleShader = craft.buildShader("src/glsl/shader.glsl");
   int lineShader = craft.buildShader("src/glsl/line.glsl");
-  int cubeShader = craft.buildShader("src/glsl/cube.glsl");
-  if (triangleShader < 0 || lineShader < 0 || cubeShader < 0) {
+  if (lineShader < 0) {
     return -1;
   }
 
   if (grid.setup(craft, lineShader) != 0) {
-    return -1;
-  }
-
-  Shape triangle;
-  if (triangle.setup(craft, triangleShader, CGL_TRIANGLE) != 0) {
-    return -1;
-  }
-  Shape cube;
-  if (cube.setup(craft, cubeShader, CGL_CUBE) != 0) {
     return -1;
   }
 
@@ -40,7 +29,7 @@ int main() {
 
   // IMGui setup
   Gui gui;
-  gui.init(craft.getWindow(), craft, triangle, grid);
+  gui.init(craft.getWindow(), craft, grid);
 
   GLFWwindow *window = craft.getWindow();
 
@@ -60,20 +49,6 @@ int main() {
 
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
       glfwSetWindowShouldClose(window, true);
-
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
-      triangle.move(0.0f, speed);
-    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
-      triangle.move(0.0f, -speed);
-    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
-      triangle.move(-speed, 0.0f);
-    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
-      triangle.move(speed, 0.0f);
-    if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
-      triangle.reset();
-
-    triangle.draw(viewProj.data());
-    // cube.draw(viewProj.data());
 
     craft.shader(lineShader).use();
     craft.shader(lineShader).setMat4("uViewProj", viewProj.data());
