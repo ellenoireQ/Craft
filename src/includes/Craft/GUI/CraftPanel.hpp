@@ -160,10 +160,6 @@ public:
         for (const auto &shape : items)
           if (shape->shape != CGL_LINE)
             ImGui::BulletText("id #%ld", shape->id);
-
-        /** ID: Shape Selector
-         * TODO: Select shape and try to controll it
-         */
       }
     }
     ImGui::End();
