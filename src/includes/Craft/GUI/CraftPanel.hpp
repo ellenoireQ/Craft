@@ -55,7 +55,7 @@ public:
     if (ImGui::Begin("DEBUG", &showDebug)) {
       ImGui::Text("FPS: %.1f", ImGui::GetIO().Framerate);
 
-      if (ImGui::CollapsingHeader("Scene", ImGuiTreeNodeFlags_DefaultOpen)) {
+      if (ImGui::CollapsingHeader("Scene")) {
         ImGui::ColorEdit3("Clear Color", clearColor);
         ImGui::PushStyleColor(ImGuiCol_CheckMark,
                               ImVec4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -76,8 +76,7 @@ public:
        * - [x] Drawing a shapes with current mouse pointer location
        * - Creating and deleting the shapes
        */
-      if (ImGui::CollapsingHeader("Draw shapes",
-                                  ImGuiTreeNodeFlags_DefaultOpen)) {
+      if (ImGui::CollapsingHeader("Draw shapes")) {
         if (ImGui::BeginTable("Shapes", 3)) {
           ImGui::TableNextColumn();
           if (ImGui::Button("Triangle")) {
@@ -113,8 +112,7 @@ public:
         }
       }
 
-      if (ImGui::CollapsingHeader("Triangles",
-                                  ImGuiTreeNodeFlags_DefaultOpen)) {
+      if (ImGui::CollapsingHeader("Triangles")) {
         ImGui::SliderFloat("XPos", &triangle->shape.state.x, -10.0f, 10.0f);
         ImGui::SliderFloat("YPos", &triangle->shape.state.y, -10.0f, 10.0f);
         ImGui::SliderFloat("Size", &triangle->shape.state.size, 0.1f, 5.0f);
@@ -128,7 +126,7 @@ public:
                                  triangleColor[3]);
       }
 
-      if (ImGui::CollapsingHeader("Shapes", ImGuiTreeNodeFlags_DefaultOpen)) {
+      if (ImGui::CollapsingHeader("Shapes")) {
         auto items = craft->shapes();
         static int selectedIndex = 0;
 
