@@ -36,6 +36,10 @@ public:
     T len = std::sqrt(dot(*this));
     return Vec3(vec3[0] / len, vec3[1] / len, vec3[2] / len);
   }
+
+  T &x() { return vec3[0]; }
+  T &y() { return vec3[1]; }
+  T &z() { return vec3[2]; }
 };
 
 } // namespace craft
