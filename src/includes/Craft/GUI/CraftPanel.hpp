@@ -137,6 +137,9 @@ public:
           ImGui::SliderFloat("YPos", &panel.obj->state.position.y(), -10.0f,
                              10.0f);
           ImGui::SliderFloat("Size", &panel.obj->state.size, 0.1f, 5.0f);
+          CRAFT_LOG("Position X: " << panel.obj->state.position.x()
+                                   << "Position Y: "
+                                   << panel.obj->state.position.y());
         }
 
         if (ImGui::Button("Reset"))
