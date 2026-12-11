@@ -87,7 +87,6 @@ public:
             if (t_xt->setup(*craft, triangleShader, CGL_TRIANGLE) != 0) {
               CRAFT_LOG("Object Spawner: returning " << -1);
             } else {
-              t_xt->shape.state.position.x() = 1.553f;
               t_x.push_back(std::move(t_xt));
               CRAFT_LOG("Object Spawner: spawning a triangle is successful");
             }
@@ -103,7 +102,6 @@ public:
             if (c_xt->setup(*craft, cubeShader, CGL_CUBE) != 0) {
               CRAFT_LOG("Object Spawner: returning " << -1);
             } else {
-              c_xt->shape.state.position.x() = 1.553f;
               t_x.push_back(std::move(c_xt));
               CRAFT_LOG("Object Spawner: spawning a cube is successful");
             }
@@ -120,7 +118,6 @@ public:
                             {-0.5f, 0.0f, 0.0f, 0.5f, 0.0f, 0.0f}) != 0) {
               CRAFT_LOG("Object Spawner: returning " << lineShader);
             } else {
-              l_xt->shape.state.position.x() = 1.553f;
               t_x.push_back(std::move(l_xt));
               CRAFT_LOG("Object Spawner: spawning a line is successful");
             }
