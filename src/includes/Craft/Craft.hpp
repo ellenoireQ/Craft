@@ -46,7 +46,7 @@ struct Shapes {
 
 struct CraftContext {
   struct RGB bgColor;
-  std::vector<Shapes *> shapes;
+  std::vector<Pointer<Shapes>> shapes;
   long nextId = 1;
 };
 
@@ -157,7 +157,7 @@ public:
     shape.label =
         std::string("obj_") + shape_label + "_" + std::to_string(shape.id);
 
-    ctx->shapes.push_back(&shape);
+    ctx->shapes.push_back(std::move(shape));
     return 0;
   }
 
@@ -166,10 +166,14 @@ public:
       return;
 
     auto &list = ctx->shapes;
-    list.erase(std::remove(list.begin(), list.end(), &shape), list.end());
+    list.erase(std::remove_if(list.begin(), list.end(),
+                              [&shape](const Pointer<Shapes> &item) {
+                                return item.get() == &shape;
+                              }),
+               list.end());
   }
 
-  const std::vector<Shapes *> &shapes() const { return ctx->shapes; }
+  std::vector<Pointer<Shapes>> &shapes() { return ctx->shapes; }
 
 #define dowith dowith([&]()
 };

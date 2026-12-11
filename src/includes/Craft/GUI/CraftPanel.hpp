@@ -127,7 +127,7 @@ public:
       }
 
       if (ImGui::CollapsingHeader("Shapes")) {
-        auto items = craft->shapes();
+        auto &items = craft->shapes();
         static int selectedIndex = 0;
 
         if (ImGui::BeginCombo("Select Shape",
@@ -137,7 +137,7 @@ public:
 
             if (ImGui::Selectable(items[i]->label.c_str(), isSelected)) {
               selectedIndex = i;
-              panel.obj = items[selectedIndex];
+              panel.obj = items[selectedIndex].get();
             }
 
             if (isSelected) {
@@ -148,7 +148,7 @@ public:
         }
 
         ImGui::Text("Shapes: %zu", items.size());
-        for (const Shapes *shape : items)
+        for (const auto &shape : items)
           if (shape->shape != CGL_LINE)
             ImGui::BulletText("id #%ld", shape->id);
       }
