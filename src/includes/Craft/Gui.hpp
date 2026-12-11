@@ -5,7 +5,7 @@
 
 #include <Craft/GUI/CraftPanel.hpp>
 #include <Craft/Grid.hpp>
-#include <Craft/Shapes/Triangle.hpp>
+#include <Craft/Shapes/Shape.hpp>
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -18,7 +18,7 @@ class Gui {
 
 public:
   std::unique_ptr<CraftPanel> craftPanel;
-  void init(GLFWwindow *window, Craft &craft, Triangle &triangle, Grid &grid) {
+  void init(GLFWwindow *window, Craft &craft, Shape &triangle, Grid &grid) {
     craftPanel = std::make_unique<CraftPanel>(craft, triangle, grid);
 
     IMGUI_CHECKVERSION();

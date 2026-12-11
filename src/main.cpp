@@ -3,9 +3,8 @@
 #include <Craft/Grid.hpp>
 #include <Craft/Gui.hpp>
 #include <Craft/Shader.hpp>
-#include <Craft/Shapes/Cube.hpp>
 #include <Craft/Shapes/Line.hpp>
-#include <Craft/Shapes/Triangle.hpp>
+#include <Craft/Shapes/Shape.hpp>
 
 using namespace craft;
 
@@ -27,12 +26,12 @@ int main() {
     return -1;
   }
 
-  Triangle triangle;
-  if (triangle.setup(craft, triangleShader) != 0) {
+  Shape triangle;
+  if (triangle.setup(craft, triangleShader, CGL_TRIANGLE) != 0) {
     return -1;
   }
-  Cube cube;
-  if (cube.setup(craft, cubeShader) != 0) {
+  Shape cube;
+  if (cube.setup(craft, cubeShader, CGL_CUBE) != 0) {
     return -1;
   }
 
@@ -73,13 +72,8 @@ int main() {
     if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
       triangle.reset();
 
-    craft.shader(triangleShader).use();
-    craft.shader(triangleShader)
-        .setVec2("offset", triangle.shape.state.x, triangle.shape.state.y);
-    craft.shader(triangleShader).setFloat("size", triangle.shape.state.size);
-    craft.shader(triangleShader).setMat4("uViewProj", viewProj.data());
-    triangle.draw();
-    // cube.draw();
+    triangle.draw(viewProj.data());
+    // cube.draw(viewProj.data());
 
     craft.shader(lineShader).use();
     craft.shader(lineShader).setMat4("uViewProj", viewProj.data());
@@ -88,15 +82,8 @@ int main() {
     for (auto &shape : gui.craftPanel->getShapes()) {
       craft.shader(shape->shape.shader_id).use();
       craft.shader(shape->shape.shader_id)
-          .setVec2("offset", shape->shape.state.x, shape->shape.state.y);
-      craft.shader(shape->shape.shader_id)
-          .setFloat("size", shape->shape.state.size);
-      craft.shader(shape->shape.shader_id)
-          .setMat4("uViewProj", viewProj.data());
-
-      craft.shader(shape->shape.shader_id)
           .setVec4("uFragColor", 1.0f, 0.5f, 0.2f, 1.0f);
-      shape->draw();
+      shape->draw(viewProj.data());
     }
 
     gui.endFrame();

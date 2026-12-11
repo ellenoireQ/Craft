@@ -7,6 +7,7 @@
 #include <GLFW/glfw3.h>
 #include <algorithm>
 #include <cstddef>
+#include <iterator>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -46,7 +47,7 @@ struct Shapes {
 
 struct CraftContext {
   struct RGB bgColor;
-  std::vector<Pointer<Shapes>> shapes;
+  std::vector<Shapes *> shapes;
   long nextId = 1;
 };
 
@@ -157,7 +158,7 @@ public:
     shape.label =
         std::string("obj_") + shape_label + "_" + std::to_string(shape.id);
 
-    ctx->shapes.push_back(std::move(shape));
+    ctx->shapes.push_back(&shape);
     return 0;
   }
 
@@ -166,14 +167,13 @@ public:
       return;
 
     auto &list = ctx->shapes;
-    list.erase(std::remove_if(list.begin(), list.end(),
-                              [&shape](const Pointer<Shapes> &item) {
-                                return item.get() == &shape;
-                              }),
-               list.end());
+    list.erase(
+        std::remove_if(list.begin(), list.end(),
+                       [&shape](const Shapes *item) { return item == &shape; }),
+        list.end());
   }
 
-  std::vector<Pointer<Shapes>> &shapes() { return ctx->shapes; }
+  std::vector<Shapes *> &shapes() { return ctx->shapes; }
 
 #define dowith dowith([&]()
 };

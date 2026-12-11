@@ -1,10 +1,10 @@
 #pragma once
 
 #include <Craft/Craft.hpp>
-#include <Craft/Grid.hpp>
 #include <Craft/GUI/LogWindow.hpp>
+#include <Craft/Grid.hpp>
 #include <Craft/Logger.hpp>
-#include <Craft/Shapes/Triangle.hpp>
+#include <Craft/Shapes/Shape.hpp>
 #include <imgui.h>
 
 namespace craft {
@@ -16,20 +16,20 @@ struct Panel {
 class CraftPanel {
 private:
   Craft *craft;
-  Triangle *triangle;
+  Shape *triangle;
   Grid *grid;
   Panel panel;
   LogWindow logWindow;
-  std::vector<Pointer<Triangle>> t_x;
+  std::vector<Pointer<Shape>> t_x;
   bool showDebug = true;
   float clearColor[3] = {1.0f, 1.0f, 1.0f};
   float triangleColor[4] = {1.0f, 0.5f, 0.2f, 1.0f};
 
 public:
-  CraftPanel(Craft &craft, Triangle &triangle, Grid &grid)
+  CraftPanel(Craft &craft, Shape &triangle, Grid &grid)
       : craft(&craft), triangle(&triangle), grid(&grid) {}
 
-  std::vector<Pointer<Triangle>> &getShapes() { return t_x; }
+  std::vector<Pointer<Shape>> &getShapes() { return t_x; }
 
   void draw() {
     bool enabledGrid = grid->isEnabled();
@@ -83,9 +83,9 @@ public:
         if (ImGui::BeginTable("Shapes", 3)) {
           ImGui::TableNextColumn();
           if (ImGui::Button("Triangle")) {
-            auto t_xt = Pointer<Triangle>();
+            auto t_xt = Pointer<Shape>();
             int triangleShader = craft->buildShader("src/glsl/shader.glsl");
-            if (t_xt->setup(*craft, triangleShader) != 0) {
+            if (t_xt->setup(*craft, triangleShader, CGL_TRIANGLE) != 0) {
               CRAFT_LOG("Object Spawner: returning " << -1);
             } else {
               t_xt->shape.state.x = 1.553f;
@@ -116,9 +116,13 @@ public:
       }
 
       if (ImGui::CollapsingHeader("Triangles")) {
-        ImGui::SliderFloat("XPos", &triangle->shape.state.x, -10.0f, 10.0f);
-        ImGui::SliderFloat("YPos", &triangle->shape.state.y, -10.0f, 10.0f);
-        ImGui::SliderFloat("Size", &triangle->shape.state.size, 0.1f, 5.0f);
+        if (panel.obj != nullptr) {
+          ImGui::SliderFloat("XPos", &panel.obj->state.x, -10.0f, 10.0f);
+          ImGui::SliderFloat("YPos", &panel.obj->state.y, -10.0f, 10.0f);
+          ImGui::SliderFloat("Size", &panel.obj->state.size, 0.1f, 5.0f);
+
+        }
+
         if (ImGui::Button("Reset"))
           triangle->reset();
 
@@ -140,7 +144,8 @@ public:
 
             if (ImGui::Selectable(items[i]->label.c_str(), isSelected)) {
               selectedIndex = i;
-              panel.obj = items[selectedIndex].get();
+              panel.obj = items[selectedIndex];
+              CRAFT_LOG("Shape Selector: selected " << panel.obj->label);
             }
 
             if (isSelected) {
@@ -158,9 +163,6 @@ public:
         /** ID: Shape Selector
          * TODO: Select shape and try to controll it
          */
-        if (panel.obj != nullptr) {
-          CRAFT_LOG(panel.obj->label);
-        }
       }
     }
     ImGui::End();
