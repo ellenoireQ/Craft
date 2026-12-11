@@ -2,6 +2,7 @@
 
 #include <Craft/Craft.hpp>
 #include <Craft/Grid.hpp>
+#include <Craft/GUI/LogWindow.hpp>
 #include <Craft/Logger.hpp>
 #include <Craft/Shapes/Triangle.hpp>
 #include <imgui.h>
@@ -18,6 +19,7 @@ private:
   Triangle *triangle;
   Grid *grid;
   Panel panel;
+  LogWindow logWindow;
   std::vector<Pointer<Triangle>> t_x;
   bool showDebug = true;
   float clearColor[3] = {1.0f, 1.0f, 1.0f};
@@ -35,6 +37,7 @@ public:
     if (ImGui::BeginMainMenuBar()) {
       if (ImGui::BeginMenu("View")) {
         ImGui::MenuItem("Debug Panel", nullptr, &showDebug);
+        ImGui::MenuItem("Craft Log", nullptr, &logWindow.open);
         if (ImGui::MenuItem("Plane", nullptr, &enabledGrid)) {
           if (enabledGrid)
             grid->enable();
@@ -161,6 +164,8 @@ public:
       }
     }
     ImGui::End();
+
+    logWindow.draw();
   }
 };
 
