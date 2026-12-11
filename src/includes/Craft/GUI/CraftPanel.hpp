@@ -114,6 +114,16 @@ public:
 
           ImGui::TableNextColumn();
           if (ImGui::Button("Line")) {
+            auto l_xt = Pointer<Shape>();
+            int lineShader = craft->buildShader("src/glsl/line.glsl");
+            if (l_xt->setup(*craft, lineShader, CGL_LINE,
+                            {-0.5f, 0.0f, 0.0f, 0.5f, 0.0f, 0.0f}) != 0) {
+              CRAFT_LOG("Object Spawner: returning " << lineShader);
+            } else {
+              l_xt->shape.state.x = 1.553f;
+              t_x.push_back(std::move(l_xt));
+              CRAFT_LOG("Object Spawner: spawning a line is successful");
+            }
           }
           if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("Draw a Line");
