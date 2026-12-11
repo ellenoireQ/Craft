@@ -114,7 +114,7 @@ public:
         }
       }
 
-      if (ImGui::CollapsingHeader("Triangles")) {
+      if (ImGui::CollapsingHeader("Shape properties")) {
         if (panel.obj != nullptr) {
           ImGui::SliderFloat("XPos", &panel.obj->state.x, -10.0f, 10.0f);
           ImGui::SliderFloat("YPos", &panel.obj->state.y, -10.0f, 10.0f);
@@ -135,15 +135,18 @@ public:
         auto &items = craft->shapes();
         static int selectedIndex = 0;
 
-        if (ImGui::BeginCombo("Select Shape",
-                              items[selectedIndex]->label.c_str())) {
+        if (ImGui::BeginCombo("Shape selector",
+                              (items[selectedIndex]->shape != CGL_LINE)
+                                  ? items[selectedIndex]->label.c_str()
+                                  : "Select a shape")) {
           for (int i = 0; i < items.size(); ++i) {
             const bool isSelected = (selectedIndex == i);
-
-            if (ImGui::Selectable(items[i]->label.c_str(), isSelected)) {
-              selectedIndex = i;
-              panel.obj = items[selectedIndex];
-              CRAFT_LOG("Shape Selector: selected " << panel.obj->label);
+            if (items[i]->shape != CGL_LINE) {
+              if (ImGui::Selectable(items[i]->label.c_str(), isSelected)) {
+                selectedIndex = i;
+                panel.obj = items[selectedIndex];
+                CRAFT_LOG("Shape Selector: selected " << panel.obj->label);
+              }
             }
 
             if (isSelected) {
