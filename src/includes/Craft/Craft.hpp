@@ -2,6 +2,7 @@
 #include <Craft/Logger.hpp>
 #include <Craft/Pointer.hpp>
 #include <Craft/Shader.hpp>
+#include <Math/Vec3.hpp>
 #include <glad/glad.h>
 
 #include <GLFW/glfw3.h>
@@ -27,8 +28,7 @@ struct RGB {
 };
 
 struct ShapeState {
-  float x = 0.0f;
-  float y = 0.0f;
+  Vec3<float> position{0.0f, 0.0f, 0.0f};
   float size = 1.0f;
 };
 

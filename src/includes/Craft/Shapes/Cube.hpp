@@ -56,13 +56,13 @@ public:
   }
 
   void move(float dx, float dy) {
-    shape.state.x += dx;
-    shape.state.y += dy;
+    shape.state.position.x() += dx;
+    shape.state.position.y() += dy;
   }
 
   void reset() {
-    shape.state.x = 0.0f;
-    shape.state.y = 0.0f;
+    shape.state.position.x() = 0.0f;
+    shape.state.position.y() = 0.0f;
     shape.state.size = 1.0f;
   }
 

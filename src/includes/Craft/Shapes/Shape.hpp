@@ -82,10 +82,11 @@ public:
     s.setMat4("uViewProj", viewProj);
 
     if (shape.shape == CGL_CUBE) {
-      s.setVec2("offsetCube", shape.state.x, shape.state.y);
+      s.setVec2("offsetCube", shape.state.position.x(),
+                shape.state.position.y());
       s.setFloat("sizeCube", shape.state.size);
     } else if (shape.shape == CGL_TRIANGLE) {
-      s.setVec2("offset", shape.state.x, shape.state.y);
+      s.setVec2("offset", shape.state.position.x(), shape.state.position.y());
       s.setFloat("size", shape.state.size);
     }
 
@@ -93,19 +94,18 @@ public:
     if (shape.shape == CGL_CUBE)
       glDrawElements(GL_TRIANGLES, count, GL_UNSIGNED_INT, 0);
     else
-      glDrawArrays(shape.shape == CGL_LINE ? GL_LINES : GL_TRIANGLES, 0,
-                   count);
+      glDrawArrays(shape.shape == CGL_LINE ? GL_LINES : GL_TRIANGLES, 0, count);
     glBindVertexArray(0);
   }
 
   void move(float dx, float dy) {
-    shape.state.x += dx;
-    shape.state.y += dy;
+    shape.state.position.x() += dx;
+    shape.state.position.y() += dy;
   }
 
   void reset() {
-    shape.state.x = 0.0f;
-    shape.state.y = 0.0f;
+    shape.state.position.x() = 0.0f;
+    shape.state.position.y() = 0.0f;
     shape.state.size = 1.0f;
   }
 
