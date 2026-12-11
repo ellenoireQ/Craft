@@ -28,7 +28,11 @@ public:
 
     switch (type) {
     case CGL_TRIANGLE:
-      verts.assign(vertices, vertices + std::size(vertices));
+      for (const auto &vertex : vertices) {
+        verts.push_back(vertex.x);
+        verts.push_back(vertex.y);
+        verts.push_back(vertex.z);
+      }
       count = 3;
       break;
     case CGL_CUBE:
@@ -82,11 +86,10 @@ public:
     s.setMat4("uViewProj", viewProj);
 
     if (shape.shape == CGL_CUBE) {
-      s.setVec2("offsetCube", shape.state.position.x(),
-                shape.state.position.y());
+      s.setVec2("offsetCube", shape.state.position.x, shape.state.position.y);
       s.setFloat("sizeCube", shape.state.size);
     } else if (shape.shape == CGL_TRIANGLE) {
-      s.setVec2("offset", shape.state.position.x(), shape.state.position.y());
+      s.setVec2("offset", shape.state.position.x, shape.state.position.y);
       s.setFloat("size", shape.state.size);
     }
 
@@ -99,13 +102,13 @@ public:
   }
 
   void move(float dx, float dy) {
-    shape.state.position.x() += dx;
-    shape.state.position.y() += dy;
+    shape.state.position.x += dx;
+    shape.state.position.y += dy;
   }
 
   void reset() {
-    shape.state.position.x() = 0.0f;
-    shape.state.position.y() = 0.0f;
+    shape.state.position.x = 0.0f;
+    shape.state.position.y = 0.0f;
     shape.state.size = 1.0f;
   }
 

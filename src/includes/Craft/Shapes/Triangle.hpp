@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Craft/Craft.hpp>
+#include <array>
 #include <glad/glad.h>
 
 namespace craft {
@@ -8,9 +9,11 @@ namespace craft {
 // Every single each vertex the size is 4 bytes (sizeof(float))
 // stride = vertIndex x 4
 // layout: {0, 4, 8}
-static float vertices[] = {-0.5f, -0.5f, 0.0f, //
-                           0.5f,  -0.5f, 0.0f, //
-                           0.0f,  0.5f,  0.0f};
+static const std::array<Vec3<float>, 3> vertices = {
+    Vec3<float>{-0.5f, -0.5f, 0.0f},
+    Vec3<float>{0.5f, -0.5f, 0.0f},
+    Vec3<float>{0.0f, 0.5f, 0.0f},
+};
 
 class Triangle {
 private:
@@ -29,7 +32,13 @@ public:
     glBindVertexArray(shape.VAO);
 
     glBindBuffer(GL_ARRAY_BUFFER, shape.VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STREAM_DRAW);
+    const float packedVertices[] = {
+        vertices[0].x, vertices[0].y, vertices[0].z,
+        vertices[1].x, vertices[1].y, vertices[1].z,
+        vertices[2].x, vertices[2].y, vertices[2].z,
+    };
+    glBufferData(GL_ARRAY_BUFFER, sizeof(packedVertices), packedVertices,
+                 GL_STREAM_DRAW);
 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float),
                           (void *)0);
@@ -50,13 +59,13 @@ public:
   }
 
   void move(float dx, float dy) {
-    shape.state.position.x() += dx;
-    shape.state.position.y() += dy;
+    shape.state.position.x += dx;
+    shape.state.position.y += dy;
   }
 
   void reset() {
-    shape.state.position.x() = 0.0f;
-    shape.state.position.y() = 0.0f;
+    shape.state.position.x = 0.0f;
+    shape.state.position.y = 0.0f;
     shape.state.size = 1.0f;
   }
 
