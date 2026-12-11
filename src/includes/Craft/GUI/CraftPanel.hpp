@@ -105,7 +105,7 @@ public:
             } else {
               c_xt->shape.state.x = 1.553f;
               t_x.push_back(std::move(c_xt));
-              CRAFT_LOG("Object Spawner: spawning a triangle is successful");
+              CRAFT_LOG("Object Spawner: spawning a cube is successful");
             }
           }
           if (ImGui::IsItemHovered()) {
