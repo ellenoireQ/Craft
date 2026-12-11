@@ -98,6 +98,15 @@ public:
 
           ImGui::TableNextColumn();
           if (ImGui::Button("Cube")) {
+            auto c_xt = Pointer<Shape>();
+            int cubeShader = craft->buildShader("src/glsl/cube.glsl");
+            if (c_xt->setup(*craft, cubeShader, CGL_CUBE) != 0) {
+              CRAFT_LOG("Object Spawner: returning " << -1);
+            } else {
+              c_xt->shape.state.x = 1.553f;
+              t_x.push_back(std::move(c_xt));
+              CRAFT_LOG("Object Spawner: spawning a triangle is successful");
+            }
           }
           if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("Draw a Cube");
